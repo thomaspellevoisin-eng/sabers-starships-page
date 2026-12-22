@@ -1,7 +1,7 @@
 # Star Wars: Sabers & Starships : la page du mod
 
-- **`sabers_starships_amis.html`** : la page en français pour les amis (ce que le mod ajoute, l'installation, comment débuter). Un seul fichier, avec ses images dedans : il s'ouvre sans internet et ne dépend pas de ce dépôt.
-- `amis/images/` : les images de cette page. `amis/source/` : de quoi la refaire (`page.html` est le modèle, `build.py` y met les images).
+- **`sabers_starships_amis.html`** : la page pour les amis, en anglais : la page CurseForge telle quelle, avec l'installation et les premiers pas. Un seul fichier, avec ses images dedans : il s'ouvre sans internet et ne dépend pas de ce dépôt.
+- `amis/images/` : les images de cette page. `amis/source/` : de quoi la refaire (`page.html` est le cadre, `page_curseforge.py` le texte, `build.py` met tout dans un fichier).
 - `images/` : les images de la page CurseForge, en anglais. Elles s'y affichent seulement si ce dépôt est public.
 - `icones/` et `logos/` : les quatre icônes (la 1 est choisie) et les logos.
 

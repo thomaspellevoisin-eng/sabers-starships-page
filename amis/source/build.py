@@ -1,28 +1,45 @@
-import re,base64,html
+"""the friends' page: the CurseForge page as it is, in one file with its pictures inside, plus how to install and start"""
+import base64,glob,html,os,re,sys
+sys.path.insert(0,'/home/user/w/page')
+from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
-D='/home/user/w/amis/'; MT=dict(webp='image/webp',png='image/png')
+import build
+D='/home/user/w/amis_en/'; I=build.I; JAR='sabers-and-starships-1.20.1-2.10.0.2.jar'; VERSION='2.10.0.2'
+GP='[StarWars GunPack](https://www.curseforge.com/minecraft/customization/tacz-starwars-gunpack)'
+START=[
+('h','Install'),
+('n',['Install **Forge 47.4.0 or newer** for Minecraft 1.20.1. With the CurseForge app or Prism, make a 1.20.1 profile and pick Forge.','Open the `mods` folder of that profile and put in the file you received, `%s`, with **Epic Fight**, **GeckoLib** and **TaCZ**. If you had an older file of the mod, take it out.'%JAR,'For the blasters of the films, put the **StarWars GunPack** in the `tacz` folder, next to `mods`. Without it, soldiers carry TaCZ\'s own guns.','To play together, the server and every player need the same files.']),
+('p','Do not add this mod to the Star Wars: Reborn modpack. It holds the same mods, and the game would not start.'),
+('t',['Mod','Version','Needed'],[['Minecraft and Forge','1.20.1, Forge 47.4.0 or newer','Yes'],[build.EF,'20.14 or newer','Yes'],[build.GL,'4.2 or newer','Yes'],[build.TZ,'1.1 or newer','Yes'],['[playerAnimator](https://modrinth.com/mod/playeranimator)','For Forge 1.20.1','Recommended, for finishing moves'],[GP,'The one made for your TaCZ version','Optional'],['[JEI](%sjei)'%build.CF,'For Forge 1.20.1','Optional, shows the recipes']]),
+('h','First steps'),
+('n',['Mine **kyber** below level 16, mostly in deepslate. Bring back iron, gold, redstone and a diamond too.','Craft an **Ancient Alloy** from 4 gold ingots, 4 iron ingots and 1 diamond. Then craft the **Lightsaber Workshop** from 4 iron ingots, 1 kyber shard, 2 redstone, 1 crafting table and the alloy.','Build your hilt, set your crystal, then press **Y** to light your saber.','Craft a **Pathfinder** from 1 compass, 1 kyber shard, 3 amethyst shards and 2 gold ingots, and follow it to a temple. The holocron asks you to choose a side, for good.','Press **K** to open the Force tree and spend your points. The **Journal** gives you quests, and the **Guide** explains every item.','Craft a **Vehicle Workshop** for a speeder, then a **Ship Dry Dock** for a starship. The dock also takes credits, and the quests of the Journal pay them.']),
+('h','Where to find it'),
+('t',['Ore','Where'],[['Kyber','Everywhere, below level 16'],['Cortosis','Everywhere, below level -8'],['Beskar and phrik','Everywhere, below level -16'],['Cryo crystal','Snowy biomes, above level 0'],['Kessrine vents','Deserts, badlands and savannas']]),
+('h','Controls'),
+('t',['Action','Key'],[['Light or turn off a saber','Y'],['Guard and deflect','Right click, saber lit'],['Force powers 1 to 4','Z X C V (W X C V on AZERTY)'],['Journal, Guide and Force tree','K'],['Open the wings of the X-wing','N'],['Help for the walkers','H']]),
+]
+def page():
+    B=list(build.B); i=next(k for k,b in enumerate(B) if b[0]=='n'); j=next(k for k,b in enumerate(B) if b==('i',[('divider_blue.png','')]) and k>i); B[i:j]=START
+    k=next(k for k,b in enumerate(B) if b[0]=='p' and 'in my modpack?' in b[1]); B[k]=('p','**Can I share the file?** Please don\'t. This mod stays between friends.')
+    build.B=B; return build.to_html(lazy=True)
+FILMS=dict(fight_one=('/tmp/cap_fight_one/',50),fight_two=('/tmp/cap_fight_two/',50),fight_double=('/tmp/cap_fight_double/',50),fight_twin=('/tmp/cap_fight_twin/',50),zwing=('/tmp/cap_zwing/',50),speeder=('/tmp/cap_speeder/',50))
+def small(f):
+    """a picture of the page as webp; films come from their frames, and keep a still for people who want no motion"""
+    n,e=os.path.splitext(f); o=D+'a/'+n+'.webp'
+    if e=='.gif':
+        if n in FILMS: d,ms=FILMS[n]; F=[Image.open(p).convert('RGB') for p in sorted(glob.glob(d+'*.png'))]; T=ms
+        else: F=[Image.open(p).convert('RGB') for p in sorted(glob.glob(build.O+'design_*.png'))]; T=900
+        F[0].save(o,save_all=True,append_images=F[1:],duration=T,loop=0,quality=70 if n in FILMS else 82,method=4); F[len(F)//3].save(D+'a/'+n+'_s.webp',quality=82); return
+    im=Image.open(I+f); im=im.convert('RGBA' if 'A' in im.getbands() else 'RGB'); im.save(o,quality=86,method=6)
 b64=lambda p,m:'data:%s;base64,%s'%(m,base64.b64encode(open(p,'rb').read()).decode())
-sz=lambda n:Image.open(D+'a/'+n+'.webp').size
-FORCE=[('Pour tous','#8fd0ff',[(0,'Force Push','Repousse tout devant toi, même les tirs.'),(1,'Levitation','Soulève une créature, un objet ou un bloc, puis lance-le.'),(2,'Force Leap','Saute une deuxième fois en l\'air. Tes chutes ne font plus mal.'),(3,'Saber Throw','Lance ton sabre : il coupe et revient.')]),
-('Côté clair','#ffdf7a',[(4,'Mind Trick','Les créatures devant toi t\'oublient un moment.'),(5,'Force Heal','Te soigne, et tes alliés proches aussi.'),(16,'Force Sight','Montre les êtres vivants à travers les murs.'),(17,'Force Barrier','Un dôme qui renvoie les tirs autour de vous.'),(26,'Force Light','Un rayon qui brûle les morts et les serviteurs du côté obscur.')]),
-('Côté obscur','#ff9a8c',[(6,'Force Lightning','La foudre frappe les ennemis proches.'),(7,'Force Choke','Soulève ta cible et l\'étrangle.'),(18,'Life Drain','Prend la vie d\'un ennemi pour te soigner.'),(19,'Force Rage','Plus fort et plus rapide, mais ta vie baisse.'),(20,'Corruption','Change un animal paisible en bête à tes ordres.')]),
-('Leçons secrètes','#d8b2ff',[(21,'Force Teleport','En un clin d\'œil, tu es là où tu regardes.'),(22,'Stasis','Fige une créature et les tirs qui te visent.'),(23,'Planet Shock','Ton poing ouvre le sol autour de toi.'),(24,'Force Projection','Une image de toi attire les ennemis à ta place.'),(25,'Force Fusion','Un tir chargé, bien plus fort à plusieurs.')])]
-SH=[('zwing','Z-wing','Notre chasseur à nous : ailes repliables, deux canons et quatre missiles guidés.'),('xwing','X-wing','Une place, quatre canons et des torpilles. Ouvre les ailes pour tirer.'),('tie','TIE fighter','Une place, deux canons. Rapide et léger, mais sans bouclier.'),('inter','TIE interceptor','Le vaisseau le plus rapide et le plus fragile. Une place et quatre canons aux pointes des ailes.'),('slave','Slave I','Un pilote devant et un tireur à la tourelle.'),('shuttle','Navette impériale','Lente et solide, avec de la place pour des passagers.')]
-GR=[('speeder','Speeder Bike','Flotte au-dessus du sable, de l\'eau et de la lave.'),('ski','Ski Speeder','Glisse au sol, puis vole quelques secondes.'),('wheel','Wheel Bike','Roule à fond, ou se lève sur ses pattes.'),('atst','AT-ST','Deux places, des canons, et il écrase ce qui passe dessous.'),('atat','AT-AT','Huit places, une corde pour monter et un speeder dans la soute.')]
-BE=[('nexu','Nexu','Il grimpe, puis te saute dessus.'),('acklay','Acklay','Il frappe avec ses griffes.'),('reek','Reek','Il charge tête baissée.'),('krayt','Dragon krayt','Il plonge sous le sable.'),('gorax','Gorax','Il balance une énorme massue.'),('sarlacc','Sarlacc','Il attrape et avale.')]
-def card(c):
-    n,t,d=c; w,h=sz('v_'+n); return '<li><div class="p"><img src="{{v_%s.webp}}" alt="%s" width="%d" height="%d" loading="lazy"></div><h3>%s</h3><p>%s</p></li>'%(n,t,w,h,t,d)
-T=open(D+'page.html').read()
-f=''.join('<div style="--c:%s"><h3>%s</h3><ul class="pw">%s</ul></div>'%(c,t,''.join('<li><i style="--x:%d;--y:%d"></i><div><b>%s</b>%s</div></li>'%(k%16%8,k//16*2+k%16//8,n,d) for k,n,d in L)) for t,c,L in FORCE)
-R={'@@FORCE':f,'@@SHIPS':''.join(map(card,SH)),'@@GROUND':''.join(map(card,GR)),'@@BEASTS':''.join(map(card,BE)),'@@TH':str(sz('title')[1]),'@@CW':str(sz('cristaux')[0]),'@@CH':str(sz('cristaux')[1]),'@@QW':str(sz('quai')[0]),'@@QH':str(sz('quai')[1]),'@@VW':str(sz('ateliervh')[0]),'@@VH':str(sz('ateliervh')[1]),
- '@@TEMPLES':open(D+'temples.html').read()}
-for k,v in R.items(): T=T.replace(k,v)
-def head(m):
-    f,alt,c=m.groups(); w,h=sz('h_'+f); W,H=sz('sep_'+c); return '<h2 style="--w:%dpx"><img class="sep" src="{{sep_%s.webp}}" alt="" width="%d" height="%d"><img class="big" src="{{h_%s.webp}}" alt="%s" width="%d" height="%d"></h2>'%(w*3//4,c,W,H,f,alt,w,h)
-T=re.sub(r'@@H\((\w+),([^,]*),(\w+)\)',head,T)
-def film(m):
-    n,a=m.group(1),m.group(2); w,h=sz(n); return '<picture><source media="(prefers-reduced-motion:reduce)" srcset="{{%s_s.webp}}"><img src="{{%s.webp}}" alt="%s" width="%d" height="%d" loading="lazy"></picture>'%(n,n,html.escape(a,quote=True),w,h)
-T=re.sub(r'\{\{film:(\w+)\|([^}]*)\}\}',film,T)
-T=re.sub(r'\{\{f:(\w+)\}\}',lambda m:b64(D+'fonts/'+m.group(1)+'.woff2','font/woff2'),T)
-T=re.sub(r'\{\{([\w]+)\.(webp|png)\}\}',lambda m:b64(D+'a/%s.%s'%m.groups(),MT[m.group(2)]),T)
-assert '{{' not in T and '@@' not in T; open(D+'sabers_starships_amis.html','w',encoding='utf-8').write(T); print(round(len(T)/1e6,2),'Mo')
+if __name__=='__main__':
+    os.makedirs(D+'a',exist_ok=True); H=page(); used=sorted(set(re.findall(r'images/([\w.]+)',H))|{'icon_1.png','banner.png'})
+    if '--images' in sys.argv:
+        with ProcessPoolExecutor(3) as x: list(x.map(small,used))
+        Image.open(I+'icon_1.png').resize((64,64),Image.LANCZOS).save(D+'a/fav.png'); Image.open(I+'banner.png').save(D+'a/banner.webp',lossless=True)
+    w=lambda n:b64(D+'a/%s.webp'%n,'image/webp')
+    H=re.sub(r'<img src="images/(\w+)\.gif"([^>]*)>',lambda m:'<picture><source media="(prefers-reduced-motion:reduce)" srcset="%s"><img src="%s"%s></picture>'%(w(m.group(1)+'_s'),w(m.group(1)),m.group(2)),H)
+    H=re.sub(r'src="images/(\w+)\.\w+"',lambda m:'src="%s"'%w(m.group(1)),H)
+    T=open(D+'page.html').read()
+    for k,v in {'{{ARTICLE}}':H,'{{SUMMARY}}':html.escape(build.SUMMARY),'{{ICON}}':w('icon_1'),'{{BANNER}}':w('banner'),'{{FAV}}':b64(D+'a/fav.png','image/png'),'{{PIXEL}}':b64(D+'fonts/pixelify.woff2','font/woff2'),'{{FIG}}':b64(D+'fonts/figtree.woff2','font/woff2'),'{{VERSION}}':VERSION}.items(): T=T.replace(k,v)
+    assert '{{' not in T and 'images/' not in T; open(D+'sabers_starships_amis.html','w',encoding='utf-8').write(T); print(round(len(T)/1e6,2),'MB',len(used),'pictures')

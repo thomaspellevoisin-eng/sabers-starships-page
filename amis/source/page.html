@@ -1,173 +1,50 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Sabers &amp; Starships entre amis</title>
-<meta name="claude:search" content="Page en français pour les joueurs du mod Minecraft Star Wars: Sabers & Starships. Elle montre ce que le mod ajoute (sabres laser, pouvoirs de la Force, temples, vaisseaux, véhicules, ennemis, créatures géantes), comment l'installer et comment débuter. Ambiance de coucher de soleil en pixels.">
+<title>Star Wars: Sabers &amp; Starships</title>
+<link rel="icon" href="{{FAV}}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="{{fav.png}}">
 <style>
-@font-face{font-family:Figtree;src:url({{f:figtree}}) format('woff2');font-weight:400 800;font-display:swap}
-:root{color-scheme:dark;--ink:#fbf1f4;--soft:#e0cbd8;--hot:#ffbe5c}
+@font-face{font-family:'Pixelify Sans';src:url({{PIXEL}}) format('woff2');font-weight:600}
+@font-face{font-family:Figtree;src:url({{FIG}}) format('woff2');font-weight:400 800}
+:root{color-scheme:dark;--bg:#21142a;--card:#17111d;--line:#3d2a47;--ink:#f4ecf2;--soft:#c9b7c6;--hot:#ffb066}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px;scroll-behavior:smooth}
-body{margin:0;background:#2b1636;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
-a{color:var(--hot)}a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
-h1,h2,h3{font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
-h3{font-size:21px}h2 img{margin:auto}h2 .sep{width:min(760px,86vw);margin-bottom:clamp(18px,2.6vw,34px)}h2 .big{width:min(var(--w),88vw)}
-p{margin:0;max-width:66ch}ul,ol{margin:0;padding:0;list-style:none}
-.b{padding:clamp(40px,6vw,84px) max(5vw,18px)}.w{max-width:1240px;margin:auto}
-.t{display:grid;gap:14px;margin-bottom:clamp(26px,3.4vw,46px);text-align:center}.t p{font-size:20px;color:var(--soft);margin:auto;text-wrap:balance}
-.full{width:100%;height:clamp(230px,46vw,640px);object-fit:cover}
-/* top */
-.top{background:linear-gradient(#2b1636,#6d3f70 60%,#a2648b);text-align:center;padding:26px 18px 6px}
-.top img{width:min(600px,92vw);margin:auto}
-.top p{margin:4px auto 18px;font-size:clamp(18px,2.2vw,22px);font-weight:600}
-.hero{height:clamp(260px,48vw,600px);object-position:50% 60%}
-nav{position:sticky;top:0;z-index:5;background:#1c0e24;overflow-x:auto;scrollbar-width:none}
-nav div{display:flex;gap:4px;width:max-content;margin:auto;padding:0 12px}
-nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:14px 13px}nav a:hover{color:var(--hot)}
-.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
-.intro p+p{margin-top:14px}.intro .lead{font-size:clamp(20px,2.3vw,26px);line-height:1.4}
-.n{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}.n b{display:block;font:800 50px/1 Figtree,system-ui,sans-serif;color:var(--hot)}
-.test{background:#ffbe5c;color:#2a1306;font-weight:600;padding:12px 18px;text-align:center}.test p{margin:auto}
-/* bands */
-#sabres{background:#0c2b33;--soft:#b9dde0}#force{background:#1d2250;--soft:#c5cdf4}#temples{background:#5c211c;--soft:#f3c9b4}
-#vaisseaux{background:#0b0b17;--soft:#c3c3dc}#sol{background:#e2b98a;color:#2c170b;--soft:#5a3820}#ennemis{background:#59465d}
-#betes{background:#6b2a22;--soft:#f3cdbc}#equipement{background:#143a35;--soft:#bfe0d6}#installer{background:#3a1f10;--soft:#f0d3b4}#debuter{background:#2b1636}footer{background:#1c0e24;color:var(--soft);font-size:15px}
-.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-figure{margin:0}.four figcaption{text-align:center;font:800 19px/1.2 Figtree,system-ui,sans-serif;margin-top:10px}
-.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 34px;margin-top:clamp(24px,3vw,38px)}
-.pts b,.pw b{display:block;color:#fff}.pts li{color:var(--soft)}#sol .pts b{color:#2c170b}.lieu{display:grid;gap:clamp(30px,4vw,52px)}.lieu figcaption{max-width:66ch;margin-top:14px;color:var(--soft)}.lieu h3{color:#fff;margin-bottom:4px}
-@media(min-width:1001px){.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 26px}}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:clamp(28px,4vw,52px);align-items:start}
-.duo p{margin-top:12px;color:var(--soft)}
-.sab{margin:clamp(28px,4vw,52px) auto 0;width:100%}.cols{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-weight:600;font-size:clamp(13px,1.7vw,18px);margin-top:8px}
-.gp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 34px}.gp h3{margin-bottom:16px;color:var(--c)}
-.pw{display:grid;gap:16px}.pw li{display:grid;grid-template-columns:48px 1fr;gap:12px;color:var(--soft);font-size:16px;line-height:1.4}
-.pw i{width:48px;height:48px;background:url({{icones.png}}) calc(var(--x)*-48px) calc(var(--y)*-48px)/384px 192px;image-rendering:pixelated}
-.fleet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 22px}.fleet.s{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 30px}
-.fleet .p{height:clamp(120px,15vw,190px);display:grid;place-items:center}.fleet.s .p{height:clamp(130px,20vw,240px)}.fleet img{max-height:100%;width:auto;object-fit:contain}
-.fleet .p{grid-template-rows:100%}.fleet h3{margin:12px 0 4px}.fleet p{color:var(--soft);font-size:16px;line-height:1.4}
-.move{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,56px);align-items:center;margin-top:clamp(32px,5vw,64px)}.move p{color:var(--soft);margin-top:10px}
-.ins{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
-.st{counter-reset:s;display:grid;gap:20px}.st li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px}
-.st li::before{content:counter(s);font:800 22px/44px Figtree,system-ui,sans-serif;text-align:center;height:44px;background:#ffbe5c;color:#2a1306}
-#debuter .st{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 40px}.st div{color:var(--soft)}.st b{color:#fff}
-.st b{display:block}th a{font-weight:600}
-table{width:100%;border-collapse:collapse}caption{text-align:left;font:800 21px/1.2 Figtree,system-ui,sans-serif;padding-bottom:10px}
-td,th{text-align:left;padding:11px 14px 11px 0;border-top:2px solid #ffffff24;vertical-align:top}th{font-weight:600}
-code,kbd{font:600 15px/1.4 ui-monospace,Consolas,monospace;background:#00000052;padding:1px 6px;overflow-wrap:anywhere}kbd{display:inline-block;background:#fbf1f4;color:#2b1636;padding:3px 9px;margin:1px 2px 1px 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,64px)}
-footer p+p{margin-top:10px}footer p{max-width:100ch}
-@media(max-width:1000px){.gp{grid-template-columns:1fr 1fr}.fleet{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:1fr 1fr}.ins,.intro{grid-template-columns:1fr}}
-@media(max-width:640px){body{font-size:16px}.gp,.duo,.move,.two{grid-template-columns:1fr}.fleet,.fleet.s{grid-template-columns:1fr 1fr;gap:24px 14px}h3{font-size:19px}.four figcaption{font-size:17px}.cols{font-size:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--hot)}a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.note{margin:0;padding:10px max(16px,4vw);background:#120c17;color:var(--soft);font-size:15px}
+.note strong{color:var(--ink)}
+header{background:var(--bg) url({{BANNER}}) center bottom/auto 100% repeat-x;image-rendering:pixelated}
+.in{max-width:964px;margin:0 auto;padding:0 max(16px,2vw)}
+.head{padding-top:150px;display:flex;gap:22px;align-items:flex-end}
+#icon{width:148px;height:148px;flex:none;image-rendering:auto;box-shadow:0 10px 30px #0008}
+.bar{background:var(--card);border-bottom:1px solid var(--line)}
+.bar .in{padding-block:18px 22px}
+h1{margin:0 0 6px;font:600 clamp(28px,4.4vw,46px)/1.05 'Pixelify Sans',Figtree,sans-serif;text-wrap:balance}
+.bar p{margin:0 0 4px;color:var(--soft);max-width:70ch}
+.head h1{padding-bottom:16px;text-shadow:0 3px 0 #2a1330,0 0 22px #2a1330}
+.grid{padding-block:28px 60px}
+article{background:var(--card);border:1px solid var(--line);padding:26px clamp(12px,3vw,34px) 34px}
+article p{margin:0 0 18px}
+article img{max-width:100%;height:auto;vertical-align:middle}
+article ul,article ol{margin:0 0 24px;padding-left:1.3em}
+article li{margin:0 0 8px}
+article li::marker{color:var(--hot)}
+article h2{font-size:25px;line-height:1.2;margin:28px 0 12px}
+table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:16px}
+th,td{overflow-wrap:break-word;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+code{background:#2b1d34;padding:1px 6px;overflow-wrap:anywhere}
+@media(max-width:560px){.head{gap:14px;padding-top:110px}#icon{width:92px;height:92px}</style>
 </head>
 <body>
-<header>
-<div class="top"><h1><img src="{{title.webp}}" alt="Star Wars: Sabers &amp; Starships" width="1100" height="@@TH"></h1><p>Des sabres, la Force et des vaisseaux dans ton monde Minecraft.</p></div>
-<img class="full hero" src="{{hero.webp}}" alt="Un combattant du désert, sabre allumé, devant un speeder et un Z-wing" width="1600" height="800">
-</header>
-<nav aria-label="Sections"><div><a href="#installer">Installer</a><a href="#debuter">Débuter</a><a href="#sabres">Sabres</a><a href="#force">Force</a><a href="#temples">Temples</a><a href="#vaisseaux">Vaisseaux</a><a href="#sol">Véhicules</a><a href="#ennemis">Ennemis</a><a href="#betes">Créatures</a><a href="#equipement">Équipement</a></div></nav>
-<div class="test"><p>Version de test 2.10.0.2 : certaines choses peuvent encore changer.</p></div>
-<main>
-<section class="b"><div class="w intro">
-<div><p class="lead">Un seul mod à ajouter, et tu as des sabres laser à monter, la Force à apprendre, des temples à trouver et des vaisseaux à construire.</p><p>Il n'y a pas d'histoire à suivre : tu explores, tu te bats et tu pilotes comme tu veux, dans les dimensions de Minecraft que tu connais déjà. Aucune créature du mod n'apparaît toute seule dans ton monde, à part les gardiens dans leurs temples. Les noms dans le jeu sont en anglais.</p></div>
-<ul class="n"><li><b>4</b>façons de se battre au sabre</li><li><b>19</b>pouvoirs de la Force</li><li><b>11</b>vaisseaux et véhicules</li><li><b>6</b>créatures géantes</li></ul>
-</div></section>
-
-<section id="sabres" class="b"><div class="w">
-<div class="t">@@H(fr_sabres,Sabres laser,teal)<p>Chaque style a sa garde, ses enchaînements et ses coups de grâce.</p></div>
-<div class="four">
-<figure>{{film:one|Combat avec un sabre à une main}}<figcaption>Une main</figcaption></figure>
-<figure>{{film:two|Combat avec un sabre à deux mains}}<figcaption>Deux mains</figcaption></figure>
-<figure>{{film:double|Combat avec un sabre double}}<figcaption>Sabre double</figcaption></figure>
-<figure>{{film:twin|Combat avec deux sabres}}<figcaption>Deux sabres</figcaption></figure>
+<p class="note"><strong>Test version {{VERSION}}, between friends.</strong> Some things can still change.</p>
+<header><div class="in head"><img id="icon" src="{{ICON}}" alt="Mod icon" width="400" height="400"><h1>Star Wars: Sabers &amp; Starships</h1></div></header>
+<div class="bar"><div class="in"><p>{{SUMMARY}}</p><p>Minecraft 1.20.1 · Forge · Client and server · By ToJu Story Studio</p></div></div>
+<div class="in grid">
+<article>
+{{ARTICLE}}
+</article>
 </div>
-<ul class="pts five"><li><b>Garder et renvoyer</b>Garde le clic droit pour bloquer une lame ou renvoyer les tirs de blaster.</li><li><b>Lame contre lame</b>Quand deux sabres se bloquent, martèle l'attaque pour passer.</li><li><b>Achever</b>Chaque sabre a ses coups de grâce, sur tous les ennemis, même les zombies et les golems.</li><li><b>Lancer</b>Ton sabre part, coupe tout sur son chemin et revient dans ta main.</li><li><b>Lames rares</b>Le Darksaber, le Crimson Saber et l'Ashen Sickle se fabriquent aussi.</li></ul>
-<div class="duo">
-<div><img src="{{atelier.webp}}" alt="Un manche démonté : pommeau, poignée, interrupteur, émetteur et cristal" width="1250" height="560" loading="lazy"><p>Au <strong>Lightsaber Workshop</strong>, tu montes ton sabre pièce par pièce, tu choisis le métal et la couleur des détails, puis tu lui donnes un nom.</p></div>
-<div>{{film:essais|Plusieurs sabres montés à l'atelier, une pièce change à chaque fois}}<p>Un sabre double ajoute un raccord entre ses deux manches, et la garde en croix existe en quatre formes.</p></div>
-</div>
-<img class="sab" src="{{cristaux.webp}}" alt="Sept sabres de couleurs différentes" width="@@CW" height="@@CH" loading="lazy">
-<div class="cols"><span>Bleu</span><span>Vert</span><span>Jaune</span><span>Orange</span><span>Rouge</span><span>Violet</span><span>Blanc</span></div>
-</div></section>
-
-<section id="force" class="b"><div class="w">
-<div class="t">@@H(fr_force,La Force,blue)<p>19 pouvoirs de trois niveaux. Un holocron te demande une seule fois : côté clair ou côté obscur ?</p></div>
-<div class="gp">@@FORCE</div>
-<p style="margin-top:34px;color:var(--soft)">Tu gagnes des points en jouant et tu les dépenses dans l'arbre de la Force. Cinq maîtrises renforcent aussi ton énergie, ta récupération, ta résistance et tes coups de sabre.</p>
-</div></section>
-
-<section id="temples" class="b"><div class="w">
-<div class="t">@@H(temples,Temples,red)<p>Trois lieux anciens t'attendent, un par dimension. Pas besoin d'un autre monde.</p></div>
-@@TEMPLES
-<ul class="pts"><li><b>L'holocron</b>Des énigmes et un gardien le protègent. Le premier réveille la Force en toi.</li><li><b>Les memory crystals</b>Les gardiens et les coffres les donnent. Un cristal apprend une technique, et si tu l'as déjà, échange-le au pied d'un holocron.</li><li><b>La dernière épreuve</b>Au sanctuaire de l'End, tu gagnes Force Light côté clair ou Force Fusion côté obscur.</li><li><b>Le Pathfinder</b>Il te guide vers le bon temple ou te dit dans quelle dimension aller.</li></ul>
-</div></section>
-
-<section id="vaisseaux"><img class="full" src="{{flotte.webp}}" alt="Slave I, navette impériale, TIE fighter, TIE interceptor, X-wing et Z-wing au-dessus d'une planète" width="1250" height="620" loading="lazy">
-<div class="b"><div class="w"><div class="t">@@H(fr_vaisseaux,Vaisseaux,amber)<p>De vrais cockpits, de vraies armes et de vrais atterrissages.</p></div>
-<ul class="fleet s">@@SHIPS</ul>
-<div class="move"><div>{{film:zwing|Le Z-wing en vol}}</div><div><img src="{{quai.webp}}" alt="Le Ship Dry Dock, un quai avec ses grues" width="@@QW" height="@@QH" loading="lazy"><h3>Ship Dry Dock</h3><p>Fabrique la coque, les moteurs, l'avionique et l'hyperpropulseur, apporte-les au quai et regarde ton vaisseau se monter.</p></div></div>
-</div></div></section>
-
-<section id="sol"><img class="full" src="{{sol.webp}}" alt="Ski Speeder, AT-ST, Wheel Bike, AT-AT et speeder sur le sable" width="1250" height="620" loading="lazy">
-<div class="b"><div class="w"><div class="t">@@H(fr_sol,Au sol,green)<p>Deux qui flottent, un qui roule et deux qui marchent.</p></div>
-<ul class="fleet">@@GROUND</ul>
-<div class="move"><div>{{film:speeder|Le speeder au-dessus du désert}}</div><div><img src="{{ateliervh.webp}}" alt="Le Vehicle Workshop" width="@@VW" height="@@VH" loading="lazy"><h3>Vehicle Workshop</h3><p>C'est là que tu construis ton speeder, que tu le peins et que tu le règles.</p></div></div>
-<ul class="pts"><li><b>Le carburant s'appelle la Kessrine</b>Pose un Gas Extractor sur un évent, remplis des bidons et fais le plein à une Fuel Station.</li><li><b>Le Drill Rig creuse pour toi</b>Un sonar trouve les riches gisements, trop profonds pour une pioche. Pose cette foreuse dessus et elle remonte le minerai.</li></ul>
-</div></div></section>
-
-<section id="ennemis"><img class="full" src="{{escouade.webp}}" alt="Une escouade impériale avec un bouclier, un grenadier et un sniper" width="1250" height="600" loading="lazy">
-<div class="b"><div class="w"><div class="t">@@H(fr_ennemis,Ennemis,violet)<p>Ils n'apparaissent pas tout seuls : c'est toi qui les appelles, avec leur œuf en mode créatif ou par commande.</p></div>
-<ul class="pts five"><li><b>De vrais combats</b>Les soldats avancent, se couvrent, esquivent, parent et se battent en équipe.</li><li><b>L'Empire</b>Stormtroopers et sergents, scouts, snowtroopers, officiers, gardes royaux et sondes, avec des porteurs de bouclier, des grenadiers et des snipers.</li><li><b>Les anciennes armées</b>Clones, Sith troopers, droïdes de combat B1 et B2.</li><li><b>Les peuples</b>Tuskens, Jawas, Ewoks et Wookiees.</li><li><b>Les animaux</b>Banthas, dewbacks, eopies, womp rats et scurriers.</li></ul>
-</div></div></section>
-
-<section id="betes"><img class="full" src="{{krayt.webp}}" alt="Un dragon krayt dans les dunes, face à un petit personnage au sabre bleu" width="1250" height="600" loading="lazy">
-<div class="b"><div class="w"><div class="t">@@H(fr_betes,Créatures,red)<p>Ce sont les boss du mod. Elles aussi, c'est toi qui décides quand les affronter.</p></div>
-<ul class="fleet s">@@BEASTS</ul></div></div></section>
-
-<section id="equipement" class="b"><div class="w"><div class="t">@@H(fr_equipement,Équipement,teal)<p>De quoi choisir ton style avant de partir.</p></div>
-<img src="{{tenues.webp}}" alt="Trois tenues : robe de Jedi, tenue du désert et combinaison de vol" width="1250" height="560" loading="lazy">
-<ul class="pts five"><li><b>Armures et tenues</b>Beskar, plasteel, robes Jedi et Sith, armures d'Inquisiteur et de Kharrun, tenue du désert et combinaisons de vol.</li><li><b>Gadgets</b>Un jetpack, un lance-grappin, un lance-filet, des sonars et des détonateurs thermiques.</li><li><b>Armes de mêlée</b>Pique de Force, matraque, vibrolame, aiguillons jumeaux, bâton de guerre, fendoir et gantelets.</li><li><b>Blasters</b>Tu fabriques les pièces ici. Avec le pack d'armes, l'établi de TaCZ fait aussi les blasters des films.</li><li><b>Droïdes</b>Un Droid Fabricator te construit les tiens. TUG-4 répare et transporte, PIP-2 part en éclaireur et te rapporte des objets.</li></ul>
-</div></section>
-
-<section id="installer" class="b"><div class="w"><div class="t">@@H(fr_installer,Installer,amber)<p>Il faut Minecraft 1.20.1 avec Forge, le fichier du mod et trois autres mods.</p></div>
-<div class="ins">
-<ol class="st"><li><div><b>Installe Forge pour Minecraft 1.20.1</b>Version 47.4.0 ou plus récente. Avec le launcher de CurseForge ou Prism, crée un profil 1.20.1 et choisis Forge.</div></li>
-<li><div><b>Ouvre le dossier <code>mods</code> du profil</b>S'il n'existe pas, lance le jeu une fois, puis ferme-le.</div></li>
-<li><div><b>Mets-y les quatre fichiers</b>Le fichier du mod qu'on t'a envoyé (<code>sabers-and-starships-1.20.1-2.10.0.2.jar</code>), Epic Fight, GeckoLib et TaCZ, tous pour Forge 1.20.1. Si tu avais une version plus ancienne, enlève-la. N'ajoute pas ce mod à un modpack Star Wars: Reborn : il contient les mêmes fichiers et le jeu ne démarrerait pas.</div></li>
-<li><div><b>Ajoute le pack d'armes si tu veux les blasters des films</b>Il va dans le dossier <code>tacz</code>, à côté de <code>mods</code>. Prends la version faite pour ta version de TaCZ. Sans lui, les soldats tiennent une arme de base de TaCZ.</div></li>
-<li><div><b>Lance le jeu</b>Pour jouer ensemble, tout le monde et le serveur doivent avoir les mêmes fichiers.</div></li></ol>
-<table><caption>Ce qu'il te faut</caption><tbody>
-<tr><th>Forge</th><td>47.4.0 ou plus</td></tr>
-<tr><th><a href="https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod" target="_blank" rel="noopener">Epic Fight</a></th><td>20.14 ou plus</td></tr>
-<tr><th><a href="https://www.curseforge.com/minecraft/mc-mods/geckolib" target="_blank" rel="noopener">GeckoLib</a></th><td>4.2 ou plus</td></tr>
-<tr><th><a href="https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero" target="_blank" rel="noopener">TaCZ</a></th><td>1.1 ou plus</td></tr>
-<tr><th><a href="https://modrinth.com/mod/playeranimator" target="_blank" rel="noopener">playerAnimator</a></th><td>Conseillé, pour l'animation du coup de grâce</td></tr>
-<tr><th><a href="https://www.curseforge.com/minecraft/customization/tacz-starwars-gunpack" target="_blank" rel="noopener">[TACZ] StarWars GunPack</a></th><td>Facultatif, dans le dossier <code>tacz</code></td></tr>
-<tr><th><a href="https://www.curseforge.com/minecraft/mc-mods/jei" target="_blank" rel="noopener">JEI</a></th><td>Facultatif, pour voir les recettes</td></tr>
-</tbody></table>
-</div></div></section>
-
-<section id="debuter" class="b"><div class="w"><div class="t">@@H(fr_debuter,Débuter,blue)<p>Perdu ? Appuie sur <kbd>K</kbd> : le Journal te donne des quêtes et le Guide explique chaque objet.</p></div>
-<ol class="st"><li><div><b>Trouve du kyber</b><span>Creuse sous la couche 16, surtout dans la deepslate. Ramène aussi du fer, de l'or, de la redstone et un diamant.</span></div></li>
-<li><div><b>Fabrique un Lightsaber Workshop</b><span>4 lingots d'or, 4 de fer et 1 diamant donnent l'Ancient Alloy. Ajoute 4 lingots de fer, 1 éclat de kyber, 2 redstone et 1 table de craft.</span></div></li>
-<li><div><b>Monte ton sabre</b><span>Choisis les pièces et le cristal, puis appuie sur <kbd>Y</kbd> pour l'allumer.</span></div></li>
-<li><div><b>Suis le Pathfinder jusqu'à un temple</b><span>Il se fabrique avec 1 boussole, 1 éclat de kyber, 3 éclats d'améthyste et 2 lingots d'or. L'holocron t'y attend, et le choix du côté est définitif.</span></div></li>
-<li><div><b>Apprends tes pouvoirs</b><span>Ouvre l'arbre de la Force avec <kbd>K</kbd>, dépense tes points et place tes pouvoirs sur les touches.</span></div></li>
-<li><div><b>Prends de la vitesse</b><span>Construis un speeder au Vehicle Workshop, puis un vaisseau au Ship Dry Dock. Le quai demande aussi des crédits, et les quêtes du Journal t'en donnent. Ton premier plein se fait à la main : un bidon vide, 1 poudre de blaze, 2 charbons et 1 poudre de glowstone.</span></div></li></ol>
-<div class="two">
-<table><caption>Où trouver quoi</caption><tbody><tr><th>Kyber</th><td>Partout sous la couche 16</td></tr><tr><th>Cortosis</th><td>Partout sous la couche -8</td></tr><tr><th>Beskar et phrik</th><td>Partout sous la couche -16</td></tr><tr><th>Cristal cryo</th><td>Dans les régions enneigées, au-dessus de la couche 0</td></tr><tr><th>Évents de Kessrine</th><td>Dans les déserts, les badlands et les savanes</td></tr><tr><th>Plans d'armures, d'armes et de marcheurs</th><td>À fabriquer avec du papier, de l'encre, une plume et un objet propre à chaque plan</td></tr></tbody></table>
-<table><caption>Les touches</caption><tbody><tr><th>Allumer ou éteindre le sabre</th><td><kbd>Y</kbd></td></tr><tr><th>Se mettre en garde</th><td>Clic droit, sabre allumé</td></tr><tr><th>Pouvoirs 1 à 4</th><td><kbd>W</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd> sur un clavier AZERTY</td></tr><tr><th>Journal, Guide et arbre de la Force</th><td><kbd>K</kbd></td></tr><tr><th>Ouvrir les ailes du X-wing</th><td><kbd>N</kbd></td></tr><tr><th>Aide des marcheurs</th><td><kbd>H</kbd></td></tr></tbody></table>
-</div></div></section>
-</main>
-<footer class="b"><div class="w"><p><strong>Un mod de ToJu Story Studio, version 2.10.0.2.</strong> Il reste entre amis : merci de ne pas remettre le fichier en ligne. Un bug ? Envoie ton fichier <code>logs/latest.log</code> et dis ce que tu faisais.</p>
-<p>Les images sont calculées avec les modèles du mod, elles ne sont pas prises en jeu.</p>
-<p>Proportions étudiées sur <a href="https://skfb.ly/pyVqq">« AT-ST (low-poly) »</a> de ScurvyWoof, <a href="https://skfb.ly/oF7Cp">« Star Wars: TIE/ln Fighter »</a> et <a href="https://skfb.ly/oFqoA">« Star Wars: TIE/in Interceptor »</a> de Daniel, <a href="https://skfb.ly/pRAuG">« Imperial Shuttle »</a> de Cristianolop et <a href="https://skfb.ly/ono7q">« Slave 1 | low-poly fanart »</a> de randaloth, sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, refaits en cubes avec de nouvelles textures. AT-AT refait en cubes d'après <a href="https://skfb.ly/6RZt6">un modèle de gazthing</a>, sous licence <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr">CC BY-NC 4.0</a>. Les blasters des images viennent de [TACZ] StarWars GunPack, de AVVWMA. Merci aux équipes d'Epic Fight, de GeckoLib et de TaCZ.</p>
-<p>Projet de fans gratuit, sans lien avec Lucasfilm Ltd. ni Disney. Star Wars est une marque de Lucasfilm Ltd. Ce n'est pas un produit officiel Minecraft, et il n'est ni approuvé par Mojang ou Microsoft, ni associé à eux.</p></div></footer>
 </body>
 </html>

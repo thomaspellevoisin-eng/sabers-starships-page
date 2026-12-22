@@ -1,0 +1,153 @@
+"""the text of the page, once, written out three ways: Markdown, HTML for the CurseForge editor, and the private preview"""
+import html,re,os,shutil,sys,random
+sys.path.insert(0,'/home/user/w/page')
+import numpy as np
+from PIL import Image,ImageDraw
+O='/home/user/w/page/out/'; P='/home/user/w/pub/'; I=P+'images/'
+os.makedirs(I,exist_ok=True)
+def clean(im,cut=24,px=26):
+    """the far haze of the glow made a faint box round the picture: it goes, and the rest dies before the edge"""
+    a=np.asarray(im).astype(np.float32); al=np.clip((a[:,:,3]-cut)/(255-cut),0,1)*255; h,w=al.shape; f=lambda n,p:np.clip(np.minimum(np.arange(n),np.arange(n)[::-1])/p,0,1); m=np.minimum(f(h,min(px,h//5))[:,None],f(w,px)[None]); al=np.where(al>200,al,al*m); a[:,:,3]=al; return Image.fromarray(a.astype(np.uint8),'RGBA')
+def img(src,dst,w=None):
+    if dst.endswith('.gif'): shutil.copy(O+src,I+dst); return
+    im=Image.open(O+src)
+    if src.startswith(('title','divider')): im=clean(im.convert('RGBA'))
+    if w and im.width!=w: im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
+    im=im.convert('RGB') if dst.endswith('jpg') else im; im.save(I+dst,**(dict(quality=92) if dst.endswith('jpg') else dict(compress_level=9)))
+img('title.png','title.png',1250); img('hero.jpg','hero.jpg')
+for n in 'teal amber violet green blue red'.split(): img('divider_%s.png'%n,'divider_%s.png'%n)
+for n in 'sabers force temples ships ground enemies gear start faq'.split(): img('title_%s.png'%n,'heading_%s.png'%n)
+for n in 'one two double twin'.split(): img('fight_%s.gif'%n,'fight_%s.gif'%n)
+for n in 'zwing speeder'.split(): img(n+'.gif',n+'.gif')
+for a,b in (('crystals_card','crystals'),('force_powers','force_powers'),('bench_dock','ship_dry_dock'),('bench_workshop','vehicle_workshop'),('lineup','outfits')): img(a+'.png',b+'.png')
+for a,b in (('squad.png','squad.jpg'),('giant.png','krayt.jpg'),('grid_creatures.png','creatures_all.png')): img(a,b)
+for a,b in (('saber_custom.png','saber_build.png'),('designs.gif','saber_designs.gif'),('m1_jedi.png','temple_jedi.jpg'),('m1_sith.png','temple_sith.jpg'),('m1_ruine.png','temple_lost.jpg'),('fleet_air.jpg','starships.jpg'),('grid_ships.png','starships_all.png'),('fleet_ground.png','vehicles.jpg'),('grid_ground.png','vehicles_all.png')): img(a,b)
+for n in 'forge sides epicfight geckolib tacz'.split(): img('badge_%s.png'%n,'badge_%s.png'%n)
+for i in range(1,5): img('icon_%d.png'%i,'icon_%d.png'%i)
+SUMMARY='Fight with lightsabers, learn the Force and fly starships, with vehicles, droids, enemies and giant creatures to face.'
+CF='https://www.curseforge.com/minecraft/mc-mods/'
+EF,GL,TZ,CR=('[Epic Fight](%sepic-fight-mod)'%CF,'[GeckoLib](%sgeckolib)'%CF,'[TaCZ](%stimeless-and-classics-zero)'%CF,'[Create](%screate)'%CF)
+# ('i',[(file,alt)...]) pictures on one line; ('p',text); ('c',text) centred; ('h',text); ('l',[...]); ('n',[...]); ('t',head,rows)
+B=[
+('i',[('title.png','Star Wars: Sabers & Starships')]),
+('c','**Lightsabers that hit hard. A Force you grow into. Starships you build, fuel and fly.**'),
+('i',[('badge_forge.png','Forge 1.20.1'),('badge_sides.png','Required on client and server'),('badge_epicfight.png','Epic Fight required')]),
+('i',[('badge_geckolib.png','GeckoLib required'),('badge_tacz.png','TaCZ required')]),
+('i',[('hero.jpg','A fighter in desert gear with a lit saber, a speeder bike and a Z-wing on a landing pad at dusk')]),
+('p','Sabers & Starships adds lightsabers with full animated combat, 19 Force powers, starships and ground vehicles, troopers and droids that fight as a squad, and giant creatures to hunt. It also hides temples in the dimensions you already know. There is no story to follow: drop it into any Forge 1.20.1 pack and play your own adventure.'),
+('c','*The pictures on this page are rendered with the mod\'s own models. They are not in-game screenshots.*'),
+('i',[('divider_teal.png','')]),
+('i',[('heading_sabers.png','Lightsabers')]),
+('c','**Four ways to fight, each with its own stance, combos and finishing moves.**'),
+('i',[('fight_one.gif','One-handed saber combo'),('fight_two.gif','Two-handed saber combo')]),
+('i',[('fight_double.gif','Double-bladed saber combo'),('fight_twin.gif','Twin sabers combo')]),
+('l',['**Guard and deflect.** Hold right click to block a blade or send blaster bolts back.','**Lock blades.** When two sabers lock face to face, hammer attack to break through.','**Finish the fight.** Each kind of saber has its finishing moves, on every enemy, zombies and golems included.','**Throw it.** The saber cuts its way out and comes back to your hand.']),
+('i',[('saber_build.png','A hilt taken apart: pommel, handle, switch, emitter and crystal, with 7 metals and 8 detail colours')]),
+('p','At the **Lightsaber Workshop**, you put your saber together piece by piece: pommel, handle, switch and emitter, then the metal and the colour of its details. Set a kyber crystal for the blade, give your saber a name, and forge it. A double-bladed saber adds a coupler between its two hilts, and the cross guard comes in four shapes.'),
+('i',[('saber_designs.gif','Eleven sabers made at the workshop, one part changing at a time')]),
+('i',[('crystals.png','Seven crystal colours: blue, green, yellow, orange, red, purple and white')]),
+('c','**Seven kyber crystals, and a black saber for those who earn it.**'),
+('i',[('divider_blue.png','')]),
+('i',[('heading_force.png','The Force')]),
+('c','**19 powers, three levels each. Light or dark: a holocron asks you once.**'),
+('i',[('force_powers.png','Core, light, dark and secret Force powers')]),
+('l',['**Core powers** come first: push, levitate, leap and throw your saber.','**A holocron**, Jedi or Sith, opens one side for good.','**Secret powers** are rare finds, for those who explore.','**Five masteries** shape your build: Force Pool, Meditation, Attunement, Saber Affinity and Force Resilience.']),
+('i',[('divider_red.png','')]),
+('i',[('heading_temples.png','Temples')]),
+('c','**Ancient places to find in the dimensions of Minecraft.**'),
+('i',[('temple_jedi.jpg','The Jedi temple: white stone and green light, cut into a mountain')]),
+('i',[('temple_sith.jpg','The courtyard of the Sith temple in the Nether, between pillars of red light')]),
+('i',[('temple_lost.jpg','The lost sanctum of the End, half white and half black')]),
+('l',['**Three places, three dimensions.** Jedi temples in the Overworld, Sith temples in the Nether and lost sanctums in the End. No other world and no other pack needed.','**Wake the Force.** Riddles and a guardian protect each holocron. Your first one wakes the Force in you.','**Learn rare techniques.** Guardians and chests keep the memory crystals, one for each technique.','**Find your way.** Craft a **Pathfinder** and it leads you to the right temple.']),
+('i',[('divider_amber.png','')]),
+('i',[('heading_ships.png','Starships')]),
+('c','**Real cockpits, real guns, real landings.**'),
+('i',[('starships.jpg','The six starships of the mod above a desert planet')]),
+('i',[('starships_all.png','Z-wing, X-wing, TIE fighter, TIE interceptor, Slave I and Imperial shuttle')]),
+('l',['**Z-wing.** Our own fighter: folding wings, two cannons and four guided missiles.','**X-wing.** One seat, four guns and torpedoes. Open the wings to fire.','**TIE fighter.** One seat, two guns. Fast, light and without shields.','**TIE interceptor.** The fastest ship, and the most fragile. One seat, four cannons at the points of its wings.','**Slave I.** A pilot in front and a gunner at the turret.','**Imperial shuttle.** Slow, with a thick hull, folding wings and room for passengers.']),
+('i',[('zwing.gif','The Z-wing in flight')]),
+('i',[('ship_dry_dock.png','Ship Dry Dock: 12 x 12 blocks, builds starships from real parts')]),
+('p','Craft the airframe, engines, avionics and hyperdrive, bring them to the **Ship Dry Dock**, and watch your ship come together. Every machine burns **Kessrine**: find a vent, place a Gas Extractor on it, fill canisters and refuel at a Fuel Station.'),
+('i',[('divider_green.png','')]),
+('i',[('heading_ground.png','On the ground')]),
+('c','**Two that hover, one that rolls, two that walk.**'),
+('i',[('vehicles.jpg','Ski Speeder, AT-ST, Wheel Bike, AT-AT and speeder bike on the sand')]),
+('i',[('vehicles_all.png','AT-AT, Ski Speeder, AT-ST, Wheel Bike and speeder bike')]),
+('l',['**Speeder bike.** Hovers over sand, water and lava. Boost, hop and ram.','**Ski Speeder.** Skims the ground, then flies for a few seconds, with a twin cannon.','**Wheel Bike.** Rolls at full speed, or stands up on its legs.','**AT-ST.** Two seats, a twin cannon, a launcher and a stomp.','**AT-AT.** Eight seats, a rope to climb aboard and room for a speeder in its hold.']),
+('i',[('speeder.gif','The speeder bike over the desert')]),
+('i',[('vehicle_workshop.png','Vehicle Workshop: 4 x 4 blocks, builds speeders, paint and tuning')]),
+('i',[('divider_violet.png','')]),
+('i',[('heading_enemies.png','Enemies')]),
+('c','**They advance, take cover, dodge and parry.**'),
+('p','They never appear on their own: you call them with creative eggs or commands. The same goes for the giant creatures. Only the guardians wait in their temples.'),
+('i',[('squad.jpg','An Imperial squad on a landing deck: shield bearer, grenadier, sniper, sergeant and stormtroopers')]),
+('l',['**The Empire.** Stormtroopers and their sergeants, scouts, snowtroopers, officers, royal guards and seeker probes. Shield bearers, grenadiers and snipers work together.','**Old armies.** Clone troopers, Sith troopers, B1 and B2 battle droids.','**Locals.** Tusken Raiders, Jawas, Ewoks and Wookiees.','**Wildlife.** Banthas, dewbacks, eopies, womp rats and scurriers.']),
+('i',[('krayt.jpg','A small figure with a blue saber before a krayt dragon in the dunes')]),
+('p','**Giant creatures** are the boss fights of the mod: the **Nexu**, the **Acklay**, the **Reek**, the **krayt dragon**, the **Gorax** and the **Sarlacc**.'),
+('i',[('creatures_all.png','Nexu, Acklay, Reek, krayt dragon, Gorax and Sarlacc')]),
+('i',[('divider_teal.png','')]),
+('i',[('heading_gear.png','Gear up')]),
+('i',[('outfits.png','Jedi robe, desert gear and flight suit')]),
+('l',['**Armour.** Beskar, plasteel, Jedi and Sith robes, Inquisitor and Kharrun armour, desert gear and flight suits.','**Gadgets.** A jetpack, a grapple launcher, a snare launcher, sonars and thermal detonators.','**Melee weapons.** Force pike, shock baton, vibroblade, twin stingers, war staff, dune cleaver and shock gauntlets.','**Blasters.** Craft the parts here. The guns themselves come from TaCZ.','**Droids.** The Droid Fabricator builds your own. TUG-4 repairs and carries, PIP-2 scouts, lights the way and fetches items.','**Ores.** Kyber, beskar, cortosis, phrik and cryo crystal. A sonar finds the rich deposits, and a Drill Rig brings them up.']),
+('i',[('divider_amber.png','')]),
+('i',[('heading_start.png','Getting started')]),
+('n',['Install the mod with Epic Fight, GeckoLib and TaCZ, on the client and on the server.','Mine **kyber ore** and craft a **Lightsaber Workshop**.','Build your hilt, set your crystal, then press **Y** to light your saber.','Craft a **Pathfinder** and follow it to a temple, then press **K** to open the Force tree and spend your points.','Craft a **Vehicle Workshop** for a speeder, then a **Ship Dry Dock** for a starship.']),
+('h','Requirements'),
+('t',['Mod','Version','Needed'],[['Minecraft and Forge','1.20.1, Forge 47.4.0 or newer','Yes'],[EF,'20.14 or newer','Yes'],[GL,'4.2 or newer','Yes'],[TZ,'1.1 or newer','Yes'],['[TACZ] StarWars GunPack','For TaCZ','Optional']]),
+('h','Controls'),
+('t',['Action','Key'],[['Light or turn off a saber','Y'],['Guard and deflect','Right click, saber lit'],['Force powers 1 to 4','Z X C V (W X C V on AZERTY)'],['Force tree','K']]),
+('i',[('divider_blue.png','')]),
+('i',[('heading_faq.png','Questions')]),
+('p','**Does it work in multiplayer?** Yes. The server and every player need the same version.'),
+('p','**Is there a Fabric version?** No. The mod is made for Forge 1.20.1.'),
+('p','**Is there a story?** Not here. The story, its characters and its planets live in our other mod, Star Wars: Reborn. The two will work together.'),
+('p','**Can I put it in my modpack?** Please ask us first.'),
+('p','**I found a bug.** Send us your `latest.log` and what you were doing.'),
+('i',[('divider_violet.png','')]),
+('h','Credits'),
+('l',['Made by **ToJu Story Studio**.','Proportions studied on ["AT-ST (low-poly)"](https://skfb.ly/pyVqq) by ScurvyWoof, ["Star Wars: TIE/ln Fighter"](https://skfb.ly/oF7Cp) and ["Star Wars: TIE/in Interceptor"](https://skfb.ly/oFqoA) by Daniel, ["Imperial Shuttle"](https://skfb.ly/pRAuG) by Cristianolop and ["Slave 1 | low-poly fanart"](https://skfb.ly/ono7q) by randaloth, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rebuilt with cubes and new textures for Minecraft.','AT-AT rebuilt with cubes after [a model](https://skfb.ly/6RZt6) by gazthing, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).','Thanks to the teams behind Epic Fight, GeckoLib and TaCZ.']),
+('p','*A free fan project. Not affiliated with or endorsed by Lucasfilm Ltd. or Disney. Star Wars is a trademark of Lucasfilm Ltd. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.*'),
+]
+def inl(s):
+    s=html.escape(s,quote=False); s=re.sub(r'`([^`]+)`',r'<code>\1</code>',s); s=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'<a href="\2" target="_blank" rel="noopener">\1</a>',s); s=re.sub(r'\*\*([^*]+)\*\*',r'<strong>\1</strong>',s); return re.sub(r'(?<!\*)\*([^*]+)\*(?!\*)',r'<em>\1</em>',s)
+def dim(f): return Image.open(I+f).size
+COLUMN=836                                                     # the width of a CurseForge description
+def fit(f):
+    w,h=dim(f); k=COLUMN/1250 if not f.startswith('badge') and not f.endswith('.gif') else 1.0; return round(w*k),round(h*k)
+def to_html(pre='images/',lazy=False,size=dim):
+    o=[]; k=0
+    for b in B:
+        t=b[0]
+        if t=='i': k+=1; o.append('<p style="text-align:center">'+' '.join('<img src="%s%s" alt="%s" width="%d" height="%d"%s>'%(pre,f,html.escape(a,quote=True),*size(f),' loading="lazy"' if lazy and k>5 else '') for f,a in b[1])+'</p>')
+        elif t=='c': o.append('<p style="text-align:center">'+inl(b[1])+'</p>')
+        elif t=='p': o.append('<p>'+inl(b[1])+'</p>')
+        elif t=='h': o.append('<h2>'+inl(b[1])+'</h2>')
+        elif t in 'ln': g='ul' if t=='l' else 'ol'; o.append('<%s>\n'%g+'\n'.join('<li>'+inl(x)+'</li>' for x in b[1])+'\n</%s>'%g)
+        elif t=='t': o.append('<table>\n<thead><tr>'+''.join('<th>'+inl(x)+'</th>' for x in b[1])+'</tr></thead>\n<tbody>\n'+'\n'.join('<tr>'+''.join('<td>'+inl(x)+'</td>' for x in r)+'</tr>' for r in b[2])+'\n</tbody>\n</table>')
+    return '\n\n'.join(o)
+def to_md():
+    o=[]
+    for b in B:
+        t=b[0]
+        if t=='i': o.append(' '.join('![%s](images/%s)'%(a,f) for f,a in b[1]))
+        elif t in 'cp': o.append(b[1])
+        elif t=='h': o.append('## '+b[1])
+        elif t=='l': o.append('\n'.join('- '+x for x in b[1]))
+        elif t=='n': o.append('\n'.join('%d. %s'%(i+1,x) for i,x in enumerate(b[1])))
+        elif t=='t': o.append('| '+' | '.join(b[1])+' |\n| '+' | '.join('---' for _ in b[1])+' |\n'+'\n'.join('| '+' | '.join(r)+' |' for r in b[2]))
+    return '\n\n'.join(o)+'\n'
+def banner():
+    """dusk in big squares behind the name"""
+    q=10; w,h=170,26; im=Image.new('RGB',(w,h)); d=ImageDraw.Draw(im)
+    for y,c in enumerate(((64,38,86),(92,52,104),(140,66,100),(188,88,88),(224,122,78),(240,154,88))): d.rectangle((0,y*4,w,h),fill=c)
+    r=random.Random(7)
+    for _ in range(26): im.putpixel((r.randrange(w),r.randrange(8)),(255,236,214))
+    d.rectangle((128,3,137,12),fill=(255,226,176)); d.rectangle((126,5,139,10),fill=(255,226,176))
+    for base,amp,c,s in ((17,5,(168,70,66),3),(20,4,(128,48,54),8),(23,2,(84,32,48),5)):
+        r=random.Random(s); x=0
+        while x<w: n=r.randint(4,11); d.rectangle((x,base-r.randint(0,amp),x+n,h),fill=c); x+=n
+    im.resize((w*q,h*q),0).save(I+'banner.png')
+banner()
+open(P+'page.md','w').write(to_md()); open(P+'page_curseforge.html','w').write(to_html(pre=os.environ.get('IMAGES','images/'),size=fit)+'\n'); open(P+'summary.txt','w').write(SUMMARY+'\n')
+T=open('/home/user/w/page/preview.html').read(); open(P+'index.html','w').write(T.replace('{{ARTICLE}}',to_html(lazy=True)).replace('{{SUMMARY}}',SUMMARY))
+print(sum(os.path.getsize(I+f) for f in os.listdir(I))//1024,'KB',len(os.listdir(I)),'images')
