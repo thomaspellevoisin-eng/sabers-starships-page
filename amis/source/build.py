@@ -19,7 +19,6 @@ START=[
 ]
 def page():
     B=list(build.B); i=next(k for k,b in enumerate(B) if b[0]=='n'); j=next(k for k,b in enumerate(B) if b==('i',[('divider_blue.png','')]) and k>i); B[i:j]=START
-    k=next(k for k,b in enumerate(B) if b[0]=='p' and 'in my modpack?' in b[1]); B.insert(k+1,('p','**Can I share the file?** Please don\'t. This mod stays between friends.'))
     build.B=B; return build.to_html(lazy=True)
 FILMS=dict(fight_basic=('/tmp/cap_fight_basic/',50),fight_soresu=('/tmp/cap_fight_soresu/',50),fight_ataru=('/tmp/cap_fight_ataru/',50),fight_djem_so=('/tmp/cap_fight_djem_so/',50),fight_double=('/tmp/cap_fight_double/',50),fight_twin=('/tmp/cap_fight_twin/',50),zwing=('/tmp/cap_zwing/',50),speeder=('/tmp/cap_speeder/',50))
 def small(f):
