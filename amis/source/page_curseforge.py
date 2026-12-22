@@ -106,7 +106,7 @@ B=[
 ('p','**Does it work in multiplayer?** Yes. The server and every player need the same version.'),
 ('p','**Is there a Fabric version?** No. The mod is made for Forge 1.20.1.'),
 ('p','**Is there a story?** Not here. The story, its characters and its planets live in our other mod, Star Wars: Reborn. The two will work together.'),
-('p','**Can I put it in my modpack?** Please ask us first.'),
+('p','**Can I put it in my modpack?** Yes.'),
 ('p','**I found a bug.** Send us your `latest.log` and what you were doing.'),
 ('i',[('divider_violet.png','')]),
 ('h','Credits'),
