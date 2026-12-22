@@ -1,8 +1,14 @@
-# Sabers & Starships: page pictures
+# Star Wars: Sabers & Starships : la page du mod
 
-The pictures shown on the CurseForge page of the mod. They are rendered with the mod's own models, not taken in game.
-This repository has to stay public, or the pictures disappear from the page.
+- **`sabers_starships_amis.html`** : la page en français pour les amis (ce que le mod ajoute, l'installation, comment débuter). Un seul fichier, avec ses images dedans : il s'ouvre sans internet et ne dépend pas de ce dépôt.
+- `amis/images/` : les images de cette page. `amis/source/` : de quoi la refaire (`page.html` est le modèle, `build.py` y met les images).
+- `images/` : les images de la page CurseForge, en anglais. Elles s'y affichent seulement si ce dépôt est public.
+- `icones/` et `logos/` : les quatre icônes (la 1 est choisie) et les logos.
 
-Models based on the proportions of ["AT-ST (low-poly)"](https://skfb.ly/pyVqq) by ScurvyWoof, ["Star Wars: TIE/ln Fighter"](https://skfb.ly/oF7Cp) by Daniel, ["Imperial Shuttle"](https://skfb.ly/pRAuG) by Cristianolop and ["Slave 1 | low-poly fanart"](https://skfb.ly/ono7q) by randaloth, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), rebuilt with cubes and new textures. AT-AT based on a model by gazthing.
+Les images sont calculées avec les modèles du mod, elles ne sont pas prises en jeu. Le mod reste entre amis.
 
-A free fan project, not affiliated with or endorsed by Lucasfilm Ltd. or Disney.
+## Crédits
+
+Proportions étudiées sur ["AT-ST (low-poly)"](https://skfb.ly/pyVqq) de ScurvyWoof, ["Star Wars: TIE/ln Fighter"](https://skfb.ly/oF7Cp) de Daniel, ["Imperial Shuttle"](https://skfb.ly/pRAuG) de Cristianolop et ["Slave 1 | low-poly fanart"](https://skfb.ly/ono7q) de randaloth, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), refaits en cubes avec de nouvelles textures. AT-AT d'après un modèle de gazthing. Les blasters des images viennent de [TACZ] StarWars GunPack, de AVVWMA.
+
+Projet de fans gratuit, sans lien avec Lucasfilm Ltd. ni Disney.
