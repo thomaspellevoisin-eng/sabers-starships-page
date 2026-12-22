@@ -16,9 +16,10 @@ def img(src,dst,w=None):
     im=im.convert('RGB') if dst.endswith('jpg') else im; im.save(I+dst,**(dict(quality=92) if dst.endswith('jpg') else dict(compress_level=9)))
 img('title.png','title.png',1250); img('hero.jpg','hero.jpg')
 for n in 'teal amber violet green blue red'.split(): img('divider_%s.png'%n,'divider_%s.png'%n)
-for n in 'sabers force temples ships ground enemies gear start faq'.split(): img('title_%s.png'%n,'heading_%s.png'%n)
+for n in 'sabers force temples ships mother ground enemies gear start faq'.split(): img('title_%s.png'%n,'heading_%s.png'%n)
 for n in 'basic soresu ataru djem_so double twin'.split(): img('fight_%s.gif'%n,'fight_%s.gif'%n)
 img('workshop_screen.png','workshop_screen.png')
+for a,b in (('kylo_card.png','kylo_shuttle.png'),('mother_ship.png','mother_ship.jpg'),('mother_halls.png','mother_halls.png'),('mother_rooms.png','mother_rooms.png'),('mother_map.png','mother_map.jpg')): img(a,b)
 for n in 'zwing speeder'.split(): img(n+'.gif',n+'.gif')
 for a,b in (('crystals_card','crystals'),('force_powers','force_powers'),('bench_dock','ship_dry_dock'),('bench_workshop','vehicle_workshop'),('lineup','outfits')): img(a+'.png',b+'.png')
 for a,b in (('squad.png','squad.jpg'),('giant.png','krayt.jpg'),('grid_creatures.png','creatures_all.png')): img(a,b)
@@ -35,7 +36,7 @@ B=[
 ('i',[('badge_forge.png','Forge 1.20.1'),('badge_sides.png','Required on client and server'),('badge_epicfight.png','Epic Fight required')]),
 ('i',[('badge_geckolib.png','GeckoLib required'),('badge_tacz.png','TaCZ required')]),
 ('i',[('hero.jpg','A fighter in desert gear with a lit saber, a speeder bike and a Z-wing on a landing pad at dusk')]),
-('p','Sabers & Starships adds lightsabers with full animated combat, 19 Force powers, starships and ground vehicles, troopers and droids that fight as a squad, and giant creatures to hunt. It also hides temples in the dimensions you already know. There is no story to follow: drop it into any Forge 1.20.1 pack and play your own adventure.'),
+('p','Sabers & Starships adds lightsabers with full animated combat, 19 Force powers, starships and ground vehicles, troopers and droids that fight as a squad, and giant creatures to hunt. It also hides temples in the dimensions you already know, and a mother ship to bring back to life in orbit. There is no story to follow: drop it into any Forge 1.20.1 pack and play your own adventure.'),
 ('c','*The pictures on this page are rendered with the mod\'s own models. They are not in-game screenshots.*'),
 ('i',[('divider_teal.png','')]),
 ('i',[('heading_sabers.png','Lightsabers')]),
@@ -67,12 +68,22 @@ B=[
 ('i',[('divider_amber.png','')]),
 ('i',[('heading_ships.png','Starships')]),
 ('c','**Real cockpits, real guns, real landings.**'),
-('i',[('starships.jpg','The six starships of the mod above a desert planet')]),
+('i',[('starships.jpg','The seven starships of the mod above a desert planet')]),
 ('i',[('starships_all.png','Z-wing, X-wing, TIE fighter, TIE interceptor, Slave I and Imperial shuttle')]),
-('l',['**Z-wing.** Our own fighter: folding wings, two cannons and four guided missiles.','**X-wing.** One seat, four guns and torpedoes. Open the wings to fire.','**TIE fighter.** One seat, two guns. Fast, light and without shields.','**TIE interceptor.** The fastest ship, and the most fragile. One seat, four cannons at the points of its wings.','**Slave I.** A pilot in front and a gunner at the turret.','**Imperial shuttle.** Slow, with a thick hull, folding wings and room for passengers.']),
+('l',['**Z-wing.** Our own fighter: folding wings, two cannons and four guided missiles.','**X-wing.** One seat, four guns and torpedoes. Open the wings to fire.','**TIE fighter.** One seat, two guns. Fast, light and without shields.','**TIE interceptor.** The fastest ship, and the most fragile. One seat, four cannons at the points of its wings.','**Slave I.** A pilot in front and a gunner at the turret.','**Imperial shuttle.** Slow, with a thick hull, folding wings and room for passengers.','**Kylo Ren\'s command shuttle.** As tall as in the film, and the largest ship you can fly. It is too big for the dock: order it there, with its parts or with credits, and a pilot flies it to you.']),
+('i',[('kylo_shuttle.png','Kylo Ren\'s command shuttle, landed and in flight with its wings unfolded')]),
 ('i',[('zwing.gif','The Z-wing in flight')]),
 ('i',[('ship_dry_dock.png','Ship Dry Dock: 12 x 12 blocks, builds starships from real parts')]),
 ('p','Craft the airframe, engines, avionics and hyperdrive, bring them to the **Ship Dry Dock**, and watch your ship come together. Every machine burns **Kessrine**: find a vent, place a Gas Extractor on it, fill canisters and refuel at a Fuel Station.'),
+('i',[('divider_blue.png','')]),
+('i',[('heading_mother.png','Mother ship')]),
+('c','**Your base in space, in real blocks.**'),
+('i',[('mother_ship.jpg','The mother ship above the Overworld, seen from behind, with a TIE fighter and Slave I')]),
+('p','Look for a **distress beacon** in the chests of the End cities. Use it, then fly up to the edge of space: a great ship drifts in orbit, without power. Clear out the looters, start the reactor, and you are its captain.'),
+('i',[('mother_halls.png','The bridge with its windows on space, and the hangar with ships on its pads')]),
+('l',['**Repair it room by room.** Fifteen rooms to bring back: hangar bays, workshops, an armoury, quarters, a greenhouse and more.','**Park your fleet.** Eight places in the hangar. Ships refuel and mend there once the right rooms work.','**Jump.** From the bridge, the whole ship goes from the Overworld to the Nether or the End, with everyone aboard.','**Fly with friends.** Up to eight in your crew, and you choose who may repair and who may jump.','**Defend it.** TIE fighters attack from time to time. Take a ship and shoot them down.']),
+('i',[('mother_rooms.png','Six of its rooms: reactor, saber room, infirmary, quarters, greenhouse and trophy hall')]),
+('i',[('mother_map.jpg','The map of the bridge, with the Overworld, the Nether and the End')]),
 ('i',[('divider_green.png','')]),
 ('i',[('heading_ground.png','On the ground')]),
 ('c','**Two that hover, one that rolls, two that walk.**'),
@@ -84,7 +95,7 @@ B=[
 ('i',[('divider_violet.png','')]),
 ('i',[('heading_enemies.png','Enemies')]),
 ('c','**They advance, take cover, dodge and parry.**'),
-('p','They never appear on their own: you call them with creative eggs or commands. The same goes for the giant creatures. Only the guardians wait in their temples.'),
+('p','They never appear on their own: you call them with creative eggs or commands. The same goes for the giant creatures. Only the guardians wait in their temples, and the looters aboard the wreck of the mother ship.'),
 ('i',[('squad.jpg','An Imperial squad on a landing deck: shield bearer, grenadier, sniper, sergeant and stormtroopers')]),
 ('l',['**The Empire.** Stormtroopers and their sergeants, scouts, snowtroopers, officers, royal guards and seeker probes. Shield bearers, grenadiers and snipers work together.','**Old armies.** Clone troopers, Sith troopers, B1 and B2 battle droids.','**Locals.** Tusken Raiders, Jawas, Ewoks and Wookiees.','**Wildlife.** Banthas, dewbacks, eopies, womp rats and scurriers.']),
 ('i',[('krayt.jpg','A small figure with a blue saber before a krayt dragon in the dunes')]),
@@ -93,7 +104,7 @@ B=[
 ('i',[('divider_teal.png','')]),
 ('i',[('heading_gear.png','Gear up')]),
 ('i',[('outfits.png','Jedi robe, desert gear and flight suit')]),
-('l',['**Armour.** Beskar, plasteel, Jedi and Sith robes, Inquisitor and Kharrun armour, desert gear and flight suits.','**Gadgets.** A jetpack, a grapple launcher, a snare launcher, sonars and thermal detonators.','**Melee weapons.** Force pike, shock baton, vibroblade, twin stingers, war staff, dune cleaver and shock gauntlets.','**Blasters.** The Star Wars blasters come with the mod. Stormtroopers carry the E-11, clones the DC-15A and battle droids the E-5. Craft the parts, then make your own at the workbench of TaCZ.','**Droids.** The Droid Fabricator builds your own. TUG-4 repairs and carries, PIP-2 scouts, lights the way and fetches items.','**Ores.** Kyber, beskar, cortosis, phrik and cryo crystal. A sonar finds the rich deposits, and a Drill Rig brings them up.']),
+('l',['**Armour.** Beskar, plasteel, Jedi and Sith robes, Inquisitor and Kharrun armour, desert gear and flight suits.','**Gadgets.** A jetpack, a grapple launcher, a snare launcher, sonars and thermal detonators.','**Melee weapons.** Force pike, shock baton, vibroblade, twin stingers, war staff, dune cleaver and shock gauntlets.','**Blasters.** The Star Wars blasters come with the mod. Stormtroopers carry the E-11, clones the DC-15A and battle droids the E-5. Craft the parts, then make your own at the workbench of TaCZ.','**Droids.** The Droid Fabricator builds your own. TUG-4 repairs and carries, PIP-2 scouts, lights the way and fetches items.','**Ores.** Kyber, beskar, cortosis, phrik and cryo crystal. A sonar finds the rich deposits, and a Drill Rig brings them up.','**Hull blocks.** Plates, floors, lights and consoles of the great ships, to build your own base. They have their own creative page, and you can craft them.']),
 ('i',[('divider_amber.png','')]),
 ('i',[('heading_start.png','Getting started')]),
 ('n',['Install the mod with Epic Fight, GeckoLib and TaCZ, on the client and on the server.','Mine **kyber ore** and craft a **Lightsaber Workshop**.','Build your hilt, set your crystal, then press **Y** to light your saber.','Craft a **Pathfinder** and follow it to a temple, then press **K** to open the Force tree and spend your points.','Craft a **Vehicle Workshop** for a speeder, then a **Ship Dry Dock** for a starship.']),
