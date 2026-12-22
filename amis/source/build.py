@@ -4,25 +4,25 @@ sys.path.insert(0,'/home/user/w/page')
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 import build
-D='/home/user/w/amis_en/'; I=build.I; JAR='sabers-and-starships-1.20.1-2.10.0.2.jar'; VERSION='2.10.0.2'
+D='/home/user/w/amis_en/'; I=build.I; JAR='sabers-and-starships-1.20.1-2.11.0.3.jar'; VERSION='2.11.0.3'
 GP='[StarWars GunPack](https://www.curseforge.com/minecraft/customization/tacz-starwars-gunpack)'
 START=[
 ('h','Install'),
-('n',['Install **Forge 47.4.0 or newer** for Minecraft 1.20.1. With the CurseForge app or Prism, make a 1.20.1 profile and pick Forge.','Open the `mods` folder of that profile and put in the file you received, `%s`, with **Epic Fight**, **GeckoLib** and **TaCZ**. If you had an older file of the mod, take it out.'%JAR,'For the blasters of the films, put the **StarWars GunPack** in the `tacz` folder, next to `mods`. Without it, soldiers carry TaCZ\'s own guns.','To play together, the server and every player need the same files.']),
-('p','Do not add this mod to the Star Wars: Reborn modpack. It holds the same mods, and the game would not start.'),
+('n',['Install **Forge 47.4.0 or newer** for Minecraft 1.20.1. With the CurseForge app or Prism, make a 1.20.1 profile and pick Forge.','Open the `mods` folder of that profile and put in the file you received, `%s`, with **Epic Fight**, **GeckoLib** and **TaCZ**. If you had an older file of the mod, take it out. Your worlds stay as they are.'%JAR,'For the blasters of the films, put the **StarWars GunPack** in the `tacz` folder, next to `mods`. Without it, soldiers carry TaCZ\'s own guns.','To play together, the server and every player need the same files, and change them at the same time.']),
+('p','This file is not for the Star Wars: Reborn modpack, which already holds the mod. Twice the same mod, and the game would not start.'),
 ('t',['Mod','Version','Needed'],[['Minecraft and Forge','1.20.1, Forge 47.4.0 or newer','Yes'],[build.EF,'20.14 or newer','Yes'],[build.GL,'4.2 or newer','Yes'],[build.TZ,'1.1 or newer','Yes'],['[playerAnimator](https://modrinth.com/mod/playeranimator)','For Forge 1.20.1','Recommended, for finishing moves'],[GP,'The one made for your TaCZ version','Optional'],['[JEI](%sjei)'%build.CF,'For Forge 1.20.1','Optional, shows the recipes']]),
 ('h','First steps'),
 ('n',['Mine **kyber** below level 16, mostly in deepslate. Bring back iron, gold, redstone and a diamond too.','Craft an **Ancient Alloy** from 4 gold ingots, 4 iron ingots and 1 diamond. Then craft the **Lightsaber Workshop** from 4 iron ingots, 1 kyber shard, 2 redstone, 1 crafting table and the alloy.','Build your hilt, set your crystal, then press **Y** to light your saber.','Craft a **Pathfinder** from 1 compass, 1 kyber shard, 3 amethyst shards and 2 gold ingots, and follow it to a temple. The holocron asks you to choose a side, for good.','Press **K** to open the Force tree and spend your points. The **Journal** gives you quests, and the **Guide** explains every item.','Craft a **Vehicle Workshop** for a speeder, then a **Ship Dry Dock** for a starship. The dock also takes credits, and the quests of the Journal pay them.']),
 ('h','Where to find it'),
 ('t',['Ore','Where'],[['Kyber','Everywhere, below level 16'],['Cortosis','Everywhere, below level -8'],['Beskar and phrik','Everywhere, below level -16'],['Cryo crystal','Snowy biomes, above level 0'],['Kessrine vents','Deserts, badlands and savannas']]),
 ('h','Controls'),
-('t',['Action','Key'],[['Light or turn off a saber','Y'],['Guard and deflect','Right click, saber lit'],['Force powers 1 to 4','Z X C V (W X C V on AZERTY)'],['Journal, Guide and Force tree','K'],['Open the wings of the X-wing','N'],['Help for the walkers','H']]),
+('t',['Action','Key'],[['Light or turn off a saber','Y'],['Guard and deflect','Right click, saber lit'],['Change saber stance','N, on foot with a single saber'],['Force powers 1 to 4','Z X C V (W X C V on AZERTY)'],['Journal, Guide and Force tree','K'],['Open the wings of the X-wing','N, in flight'],['Change seat in a vehicle','F'],['Help for the walkers','H']]),
 ]
 def page():
     B=list(build.B); i=next(k for k,b in enumerate(B) if b[0]=='n'); j=next(k for k,b in enumerate(B) if b==('i',[('divider_blue.png','')]) and k>i); B[i:j]=START
     k=next(k for k,b in enumerate(B) if b[0]=='p' and 'in my modpack?' in b[1]); B[k]=('p','**Can I share the file?** Please don\'t. This mod stays between friends.')
     build.B=B; return build.to_html(lazy=True)
-FILMS=dict(fight_one=('/tmp/cap_fight_one/',50),fight_two=('/tmp/cap_fight_two/',50),fight_double=('/tmp/cap_fight_double/',50),fight_twin=('/tmp/cap_fight_twin/',50),zwing=('/tmp/cap_zwing/',50),speeder=('/tmp/cap_speeder/',50))
+FILMS=dict(fight_basic=('/tmp/cap_fight_basic/',50),fight_soresu=('/tmp/cap_fight_soresu/',50),fight_ataru=('/tmp/cap_fight_ataru/',50),fight_djem_so=('/tmp/cap_fight_djem_so/',50),fight_double=('/tmp/cap_fight_double/',50),fight_twin=('/tmp/cap_fight_twin/',50),zwing=('/tmp/cap_zwing/',50),speeder=('/tmp/cap_speeder/',50))
 def small(f):
     """a picture of the page as webp; films come from their frames, and keep a still for people who want no motion"""
     n,e=os.path.splitext(f); o=D+'a/'+n+'.webp'

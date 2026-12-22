@@ -17,7 +17,8 @@ def img(src,dst,w=None):
 img('title.png','title.png',1250); img('hero.jpg','hero.jpg')
 for n in 'teal amber violet green blue red'.split(): img('divider_%s.png'%n,'divider_%s.png'%n)
 for n in 'sabers force temples ships ground enemies gear start faq'.split(): img('title_%s.png'%n,'heading_%s.png'%n)
-for n in 'one two double twin'.split(): img('fight_%s.gif'%n,'fight_%s.gif'%n)
+for n in 'basic soresu ataru djem_so double twin'.split(): img('fight_%s.gif'%n,'fight_%s.gif'%n)
+img('workshop_screen.png','workshop_screen.png')
 for n in 'zwing speeder'.split(): img(n+'.gif',n+'.gif')
 for a,b in (('crystals_card','crystals'),('force_powers','force_powers'),('bench_dock','ship_dry_dock'),('bench_workshop','vehicle_workshop'),('lineup','outfits')): img(a+'.png',b+'.png')
 for a,b in (('squad.png','squad.jpg'),('giant.png','krayt.jpg'),('grid_creatures.png','creatures_all.png')): img(a,b)
@@ -38,12 +39,16 @@ B=[
 ('c','*The pictures on this page are rendered with the mod\'s own models. They are not in-game screenshots.*'),
 ('i',[('divider_teal.png','')]),
 ('i',[('heading_sabers.png','Lightsabers')]),
-('c','**Four ways to fight, each with its own stance, combos and finishing moves.**'),
-('i',[('fight_one.gif','One-handed saber combo'),('fight_two.gif','Two-handed saber combo')]),
+('c','**One saber, four stances. Press N in the middle of a fight to go from one to the next.**'),
+('i',[('fight_basic.gif','Basic stance, both hands on the saber'),('fight_soresu.gif','Soresu stance, saber held beside the head')]),
+('i',[('fight_ataru.gif','Ataru stance, with leaps and spins'),('fight_djem_so.gif','Djem So stance, heavy blows with both hands')]),
+('t',['Stance','Hands','Made for'],[['**Basic**','Both','Balanced blows and guard'],['**Soresu**','One','The best guard, and more bolts sent back'],['**Ataru**','One','Leaps and spins that cut many enemies'],['**Djem So**','Both','The heaviest blows, with a costly guard']]),
+('c','**The double-bladed saber and the twin sabers have their own combos.**'),
 ('i',[('fight_double.gif','Double-bladed saber combo'),('fight_twin.gif','Twin sabers combo')]),
 ('l',['**Guard and deflect.** Hold right click to block a blade or send blaster bolts back.','**Lock blades.** When two sabers lock face to face, hammer attack to break through.','**Finish the fight.** Each kind of saber has its finishing moves, on every enemy, zombies and golems included.','**Throw it.** The saber cuts its way out and comes back to your hand.']),
 ('i',[('saber_build.png','A hilt taken apart: pommel, handle, switch, emitter and crystal, with 7 metals and 8 detail colours')]),
-('p','At the **Lightsaber Workshop**, you put your saber together piece by piece: pommel, handle, switch and emitter, then the metal and the colour of its details. Set a kyber crystal for the blade, give your saber a name, and forge it. A double-bladed saber adds a coupler between its two hilts, and the cross guard comes in four shapes.'),
+('p','At the **Lightsaber Workshop**, you put your saber together piece by piece: pommel, handle, switch and emitter, then the metal and the colour of its details. Every part is shown as a picture, and the screen tells you what is missing from your bag. Pick a kyber crystal for the blade, give your saber a name, and build it. A double-bladed saber adds a coupler between its two hilts, and the cross guard comes in four shapes.'),
+('i',[('workshop_screen.png','The screen of the Lightsaber Workshop: parts in pictures, a large view of the hilt and the materials it takes')]),
 ('i',[('saber_designs.gif','Eleven sabers made at the workshop, one part changing at a time')]),
 ('i',[('crystals.png','Seven crystal colours: blue, green, yellow, orange, red, purple and white')]),
 ('c','**Seven kyber crystals, and a black saber for those who earn it.**'),
@@ -95,7 +100,7 @@ B=[
 ('h','Requirements'),
 ('t',['Mod','Version','Needed'],[['Minecraft and Forge','1.20.1, Forge 47.4.0 or newer','Yes'],[EF,'20.14 or newer','Yes'],[GL,'4.2 or newer','Yes'],[TZ,'1.1 or newer','Yes'],['[TACZ] StarWars GunPack','For TaCZ','Optional']]),
 ('h','Controls'),
-('t',['Action','Key'],[['Light or turn off a saber','Y'],['Guard and deflect','Right click, saber lit'],['Force powers 1 to 4','Z X C V (W X C V on AZERTY)'],['Force tree','K']]),
+('t',['Action','Key'],[['Light or turn off a saber','Y'],['Guard and deflect','Right click, saber lit'],['Change saber stance','N, on foot'],['Force powers 1 to 4','Z X C V (W X C V on AZERTY)'],['Force tree','K']]),
 ('i',[('divider_blue.png','')]),
 ('i',[('heading_faq.png','Questions')]),
 ('p','**Does it work in multiplayer?** Yes. The server and every player need the same version.'),
