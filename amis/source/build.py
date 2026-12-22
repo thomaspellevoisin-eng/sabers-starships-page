@@ -4,7 +4,7 @@ sys.path.insert(0,'/home/user/w/page')
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 import build
-D='/home/user/w/amis_en/'; I=build.I; JAR='sabers-and-starships-1.20.1-2.11.0.4.jar'; VERSION='2.11.0.4'
+D='/home/user/w/amis_en/'; I=build.I; JAR='sabers-and-starships-1.20.1-2.11.0.5.jar'; VERSION='2.11.0.5'
 START=[
 ('h','Install'),
 ('n',['Install **Forge 47.4.0 or newer** for Minecraft 1.20.1. With the CurseForge app or Prism, make a 1.20.1 profile and pick Forge.','Open the `mods` folder of that profile and put in the file you received, `%s`, with **Epic Fight**, **GeckoLib** and **TaCZ**. If you had an older file of the mod, take it out. Your worlds stay as they are.'%JAR,'The Star Wars blasters come with the mod. They install themselves the first time you start the game. If you already had the StarWars GunPack, your copy stays. In a world you already started, soldiers trade their old guns for blasters when the world loads them again.','To play together, the server and every player need the same files, and change them at the same time.']),
