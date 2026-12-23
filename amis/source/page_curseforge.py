@@ -16,17 +16,17 @@ def img(src,dst,w=None):
     im=im.convert('RGB') if dst.endswith('jpg') else im; im.save(I+dst,**(dict(quality=92) if dst.endswith('jpg') else dict(compress_level=9)))
 img('title.png','title.png',1250); img('hero.jpg','hero.jpg')
 for n in 'teal amber violet green blue red'.split(): img('divider_%s.png'%n,'divider_%s.png'%n)
-for n in 'sabers force temples ships mother ground enemies gear start faq'.split(): img('title_%s.png'%n,'heading_%s.png'%n)
-for n in 'basic soresu ataru djem_so double twin'.split(): img('fight_%s.gif'%n,'fight_%s.gif'%n)
-img('workshop_screen.png','workshop_screen.png')
-for a,b in (('kylo_card.png','kylo_shuttle.png'),('mother_ship.png','mother_ship.jpg'),('mother_halls.png','mother_halls.png'),('mother_rooms.png','mother_rooms.png'),('mother_map.png','mother_map.jpg')): img(a,b)
+for n in 'sabers force temples ships mother ground blasters enemies gear start faq'.split(): img('title_%s.png'%n,'heading_%s.png'%n)
+for n in 'one two double twin'.split(): img('fight_%s.gif'%n,'fight_%s.gif'%n)
+img('workshop_screen.png','workshop_screen.png'); img('blaster_screen.png','blaster_screen.png'); img('grid_blasters.png','blasters_all.png')
+for a,b in (('falcon_card.png','millennium_falcon.png'),('falcon_rooms.png','falcon_rooms.png'),('kylo_card.png','kylo_shuttle.png'),('mother_ship.png','mother_ship.jpg'),('mother_halls.png','mother_halls.png'),('mother_rooms.png','mother_rooms.png'),('mother_map.png','mother_map.jpg')): img(a,b)
 for n in 'zwing speeder'.split(): img(n+'.gif',n+'.gif')
 for a,b in (('crystals_card','crystals'),('force_powers','force_powers'),('bench_dock','ship_dry_dock'),('bench_workshop','vehicle_workshop'),('lineup','outfits')): img(a+'.png',b+'.png')
 for a,b in (('squad.png','squad.jpg'),('giant.png','krayt.jpg'),('grid_creatures.png','creatures_all.png')): img(a,b)
 for a,b in (('saber_custom.png','saber_build.png'),('designs.gif','saber_designs.gif'),('m1_jedi.png','temple_jedi.jpg'),('m1_sith.png','temple_sith.jpg'),('m1_ruine.png','temple_lost.jpg'),('fleet_air.jpg','starships.jpg'),('grid_ships.png','starships_all.png'),('fleet_ground.png','vehicles.jpg'),('grid_ground.png','vehicles_all.png')): img(a,b)
 for n in 'forge sides epicfight geckolib tacz'.split(): img('badge_%s.png'%n,'badge_%s.png'%n)
 for i in range(1,5): img('icon_%d.png'%i,'icon_%d.png'%i)
-SUMMARY='Fight with lightsabers, learn the Force and fly starships, with vehicles, droids, enemies and giant creatures to face.'
+SUMMARY='Fight with lightsabers and blasters, learn the Force and fly starships, with vehicles, droids, enemies and giant creatures to face.'
 CF='https://www.curseforge.com/minecraft/mc-mods/'
 EF,GL,TZ,CR=('[Epic Fight](%sepic-fight-mod)'%CF,'[GeckoLib](%sgeckolib)'%CF,'[TaCZ](%stimeless-and-classics-zero)'%CF,'[Create](%screate)'%CF)
 # ('i',[(file,alt)...]) pictures on one line; ('p',text); ('c',text) centred; ('h',text); ('l',[...]); ('n',[...]); ('t',head,rows)
@@ -36,20 +36,18 @@ B=[
 ('i',[('badge_forge.png','Forge 1.20.1'),('badge_sides.png','Required on client and server'),('badge_epicfight.png','Epic Fight required')]),
 ('i',[('badge_geckolib.png','GeckoLib required'),('badge_tacz.png','TaCZ required')]),
 ('i',[('hero.jpg','A fighter in desert gear with a lit saber, a speeder bike and a Z-wing on a landing pad at dusk')]),
-('p','Sabers & Starships adds lightsabers with full animated combat, 19 Force powers, starships and ground vehicles, troopers and droids that fight as a squad, and giant creatures to hunt. It also hides temples in the dimensions you already know, and a mother ship to bring back to life in orbit. There is no story to follow: drop it into any Forge 1.20.1 pack and play your own adventure.'),
+('p','Sabers & Starships adds lightsabers with full animated combat, 19 Force powers, blasters you build and refit, starships and ground vehicles, troopers and droids that fight as a squad, and giant creatures to hunt. It also hides temples in the dimensions you already know, and a mother ship to bring back to life in orbit. There is no story to follow: drop it into any Forge 1.20.1 pack and play your own adventure.'),
 ('c','*The pictures on this page are rendered with the mod\'s own models. They are not in-game screenshots.*'),
 ('i',[('divider_teal.png','')]),
 ('i',[('heading_sabers.png','Lightsabers')]),
-('c','**One saber, four stances. Press N in the middle of a fight to go from one to the next.**'),
-('i',[('fight_basic.gif','Basic stance, both hands on the saber'),('fight_soresu.gif','Soresu stance, saber held beside the head')]),
-('i',[('fight_ataru.gif','Ataru stance, with leaps and spins'),('fight_djem_so.gif','Djem So stance, heavy blows with both hands')]),
-('t',['Stance','Hands','Made for'],[['**Basic**','Both','Balanced blows and guard'],['**Soresu**','One','The best guard, and more bolts sent back'],['**Ataru**','One','Leaps and spins that cut many enemies'],['**Djem So**','Both','The heaviest blows, with a costly guard']]),
-('c','**The double-bladed saber and the twin sabers have their own combos.**'),
+('c','**Four ways to fight, each with its own combos, guard and finishing moves.**'),
+('i',[('fight_one.gif','One-handed saber combo'),('fight_two.gif','Two-handed saber combo')]),
 ('i',[('fight_double.gif','Double-bladed saber combo'),('fight_twin.gif','Twin sabers combo')]),
-('l',['**Guard and deflect.** Hold right click to block a blade or send blaster bolts back. Each stance has its own guard.','**Lock blades.** When two sabers lock face to face, hammer attack to break through.','**Finish the fight.** Each kind of saber has its finishing moves, on every enemy, zombies and golems included.','**Throw it.** The saber cuts its way out and comes back to your hand.']),
+('t',['Saber','Made for'],[['**One hand**','Quick blows, and a leap at the enemy'],['**Two hands**','The heaviest blows, and a slam that breaks the ground'],['**Double blade**','A whirl that hits all around you as you advance'],['**One in each hand**','Cuts from both sides, with two blades and two colours if you like']]),
+('l',['**Guard and deflect.** Hold right click to block a blade or send blaster bolts back. Raise it just before the blow, and it stuns.','**Lock blades.** When two sabers lock face to face, hammer attack to break through.','**Finish the fight.** Each kind of saber has its finishing moves, on every enemy, zombies and golems included.','**Throw it.** The saber cuts its way out and comes back to your hand.']),
 ('i',[('saber_build.png','A hilt taken apart: pommel, handle, switch, emitter and crystal, with 7 metals and 8 detail colours')]),
 ('p','At the **Lightsaber Workshop**, you put your saber together piece by piece: pommel, handle, switch and emitter, then the metal and the colour of its details. Every part is shown as a picture, and the screen tells you what is missing from your bag. Pick a kyber crystal for the blade, give your saber a name, and build it. A double-bladed saber adds a coupler between its two hilts, and the cross guard comes in four shapes.'),
-('i',[('workshop_screen.png','The screen of the Lightsaber Workshop: parts in pictures, a large view of the hilt and the materials it takes')]),
+('i',[('workshop_screen.png','The screen of the Lightsaber Workshop: two sabers with their own colours, the crystals in the bag and what is still missing')]),
 ('i',[('saber_designs.gif','Eleven sabers made at the workshop, one part changing at a time')]),
 ('i',[('crystals.png','Seven crystal colours: blue, green, yellow, orange, red, purple and white')]),
 ('c','**Seven kyber crystals, and a black saber for those who earn it.**'),
@@ -68,11 +66,15 @@ B=[
 ('i',[('divider_amber.png','')]),
 ('i',[('heading_ships.png','Starships')]),
 ('c','**Real cockpits, real guns, real landings.**'),
-('i',[('starships.jpg','The seven starships of the mod above a desert planet')]),
+('i',[('starships.jpg','The eight starships of the mod above a desert planet')]),
 ('i',[('starships_all.png','Z-wing, X-wing, TIE fighter, TIE interceptor, Slave I and Imperial shuttle')]),
-('l',['**Z-wing.** Our own fighter: folding wings, two cannons and four guided missiles.','**X-wing.** One seat, four guns and torpedoes. Open the wings to fire.','**TIE fighter.** One seat, two guns. Fast, light and without shields.','**TIE interceptor.** The fastest ship, and the most fragile. One seat, four cannons at the points of its wings.','**Slave I.** A pilot in front and a gunner at the turret.','**Imperial shuttle.** Slow, with a thick hull, folding wings and room for passengers.','**Kylo Ren\'s command shuttle.** As tall as in the film, and the largest ship you can fly. It is too big for the dock: order it there, with its parts or with credits, and a pilot flies it to you.']),
+('l',['**Z-wing.** Our own fighter: folding wings, two cannons and four guided missiles.','**X-wing.** One seat, four guns and torpedoes. Open the wings to fire.','**TIE fighter.** One seat, two guns. Fast, light and without shields.','**TIE interceptor.** The fastest ship, and the most fragile. One seat, four cannons at the points of its wings.','**Slave I.** A pilot in front and a gunner at the turret.','**Imperial shuttle.** Slow, with a thick hull, folding wings and room for passengers.','**Kylo Ren\'s command shuttle.** As tall as in the film, with the strongest hull and thirteen seats. In flight its wings spread 49 blocks from tip to tip.','**Millennium Falcon.** Thirty-two blocks long. Two gunners aim the turrets themselves, the pilot has guided missiles, and everyone else can walk about inside, even in flight.']),
+('i',[('millennium_falcon.png','The Millennium Falcon, landed on its legs and in flight')]),
+('i',[('falcon_rooms.png','Inside the Millennium Falcon: the common room, the cockpit, the table and the upper turret')]),
 ('i',[('kylo_shuttle.png','Kylo Ren\'s command shuttle, landed and in flight with its wings unfolded')]),
+('p','The last two are too big for the dock. Order them there, with their parts or with credits, and a pilot flies them to you.'),
 ('i',[('zwing.gif','The Z-wing in flight')]),
+('c','**Hold sneak to go down and land, or press J once and the ship lands by itself.**'),
 ('i',[('ship_dry_dock.png','Ship Dry Dock: 12 x 12 blocks, builds starships from real parts')]),
 ('p','Craft the airframe, engines, avionics and hyperdrive, bring them to the **Ship Dry Dock**, and watch your ship come together. Every machine burns **Kessrine**: find a vent, place a Gas Extractor on it, fill canisters and refuel at a Fuel Station.'),
 ('i',[('divider_blue.png','')]),
@@ -92,6 +94,13 @@ B=[
 ('l',['**Speeder bike.** Hovers over sand, water and lava. Boost, hop and ram.','**Ski Speeder.** Skims the ground, then flies for a few seconds, with a twin cannon.','**Wheel Bike.** Rolls at full speed, or stands up on its legs.','**AT-ST.** Two seats, a twin cannon, a launcher and a stomp.','**AT-AT.** Eight seats, a rope to climb aboard and room for a speeder in its hold.']),
 ('i',[('speeder.gif','The speeder bike over the desert')]),
 ('i',[('vehicle_workshop.png','Vehicle Workshop: 4 x 4 blocks, builds speeders, paint and tuning')]),
+('i',[('divider_red.png','')]),
+('i',[('heading_blasters.png','Blasters')]),
+('c','**Twelve blasters of our own, and a workbench to make them yours.**'),
+('i',[('blasters_all.png','The twelve blasters: E-11, DL-44, DLT-19, A280, DC-15A, E-5, SE-44C, RK-3, DC-17, EE-3, T-21 and Tusken cycler rifle')]),
+('p','The **Blaster Workbench** builds them all. Come back with a blaster in your hand to change its sight, muzzle, stock, grip, laser, battery, paint and the colour of its bolts. You pay for a part once: take it off, and put it back for free.'),
+('i',[('blaster_screen.png','The screen of the Blaster Workbench: an E-11 with a long scope and a new stock, its numbers and the materials it takes')]),
+('l',['**Aim.** Right click looks through the sight.','**Choose how you fire.** Single shots, bursts of three or automatic fire: each blaster has its own modes, and **G** goes from one to the next.','**Mind the heat.** A blaster that fires too much overheats. Let it cool down, or press **R** to change its gas cartridge.','**Soldiers carry them too.** The E-11 for stormtroopers, the DC-15A for clones, the E-5 for battle droids and the cycler rifle for Tusken Raiders.','**Want more?** The Star Wars gun pack comes with the mod, with 47 recipes at the workbench of TaCZ.']),
 ('i',[('divider_violet.png','')]),
 ('i',[('heading_enemies.png','Enemies')]),
 ('c','**They advance, take cover, dodge and parry.**'),
@@ -104,14 +113,14 @@ B=[
 ('i',[('divider_teal.png','')]),
 ('i',[('heading_gear.png','Gear up')]),
 ('i',[('outfits.png','Jedi robe, desert gear and flight suit')]),
-('l',['**Armour.** Beskar, plasteel, Jedi and Sith robes, Inquisitor and Kharrun armour, desert gear and flight suits.','**Gadgets.** A jetpack, a grapple launcher, a snare launcher, sonars and thermal detonators.','**Melee weapons.** Force pike, shock baton, vibroblade, twin stingers, war staff, dune cleaver and shock gauntlets.','**Blasters.** The Star Wars blasters come with the mod. Stormtroopers carry the E-11, clones the DC-15A and battle droids the E-5. Craft the parts, then make your own at the workbench of TaCZ.','**Droids.** The Droid Fabricator builds your own. TUG-4 repairs and carries, PIP-2 scouts, lights the way and fetches items.','**Ores.** Kyber, beskar, cortosis, phrik and cryo crystal. A sonar finds the rich deposits, and a Drill Rig brings them up.','**Hull blocks.** Plates, floors, lights and consoles of the great ships, to build your own base. They have their own creative page, and you can craft them.']),
+('l',['**Armour.** Beskar, plasteel, Jedi and Sith robes, Inquisitor and Kharrun armour, desert gear and flight suits.','**Gadgets.** A jetpack, a grapple launcher, a snare launcher, sonars and thermal detonators.','**Melee weapons.** Force pike, shock baton, vibroblade, twin stingers, war staff, dune cleaver and shock gauntlets.','**Droids.** The Droid Fabricator builds your own. TUG-4 repairs and carries, PIP-2 scouts, lights the way and fetches items.','**Ores.** Kyber, beskar, cortosis, phrik and cryo crystal. A sonar finds the rich deposits, and a Drill Rig brings them up.','**Hull blocks.** Plates, floors, lights and consoles of the great ships, to build your own base. They have their own creative page, and you can craft them.']),
 ('i',[('divider_amber.png','')]),
 ('i',[('heading_start.png','Getting started')]),
-('n',['Install the mod with Epic Fight, GeckoLib and TaCZ, on the client and on the server.','Mine **kyber ore** and craft a **Lightsaber Workshop**.','Build your hilt, set your crystal, then press **Y** to light your saber.','Craft a **Pathfinder** and follow it to a temple, then press **K** to open the Force tree and spend your points.','Craft a **Vehicle Workshop** for a speeder, then a **Ship Dry Dock** for a starship.']),
+('n',['Install the mod with Epic Fight, GeckoLib and TaCZ, on the client and on the server.','Mine **kyber ore** and craft a **Lightsaber Workshop**.','Build your hilt, set your crystal, then press **Y** to light your saber.','Craft a **Pathfinder** and follow it to a temple, then press **K** to open the Force tree and spend your points.','Craft a **Blaster Workbench** for a blaster, and gas cartridges to feed it.','Craft a **Vehicle Workshop** for a speeder, then a **Ship Dry Dock** for a starship.']),
 ('h','Requirements'),
 ('t',['Mod','Version','Needed'],[['Minecraft and Forge','1.20.1, Forge 47.4.0 or newer','Yes'],[EF,'20.14 or newer','Yes'],[GL,'4.2 or newer','Yes'],[TZ,'1.1.8 or newer','Yes']]),
 ('h','Controls'),
-('t',['Action','Key'],[['Light or turn off a saber','Y'],['Guard and deflect','Right click, saber lit'],['Change saber stance','N, on foot'],['Force powers 1 to 4','Z X C V (W X C V on AZERTY)'],['Force tree','K']]),
+('t',['Action','Key'],[['Light or turn off a saber','Y'],['Guard and deflect','Right click, saber lit'],['Force powers 1 to 4','Z X C V (W X C V on AZERTY)'],['Force tree','K'],['Fire and aim a blaster','Left click and right click'],['Change the gas, change the fire mode','R, G'],['Land a ship by itself','J']]),
 ('i',[('divider_blue.png','')]),
 ('i',[('heading_faq.png','Questions')]),
 ('p','**Does it work in multiplayer?** Yes. The server and every player need the same version.'),
@@ -121,7 +130,7 @@ B=[
 ('p','**I found a bug.** Send us your `latest.log` and what you were doing.'),
 ('i',[('divider_violet.png','')]),
 ('h','Credits'),
-('l',['Made by **ToJu Story Studio**.','Proportions studied on ["AT-ST (low-poly)"](https://skfb.ly/pyVqq) by ScurvyWoof, ["Star Wars: TIE/ln Fighter"](https://skfb.ly/oF7Cp) and ["Star Wars: TIE/in Interceptor"](https://skfb.ly/oFqoA) by Daniel, ["Imperial Shuttle"](https://skfb.ly/pRAuG) by Cristianolop and ["Slave 1 | low-poly fanart"](https://skfb.ly/ono7q) by randaloth, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rebuilt with cubes and new textures for Minecraft.','AT-AT rebuilt with cubes after [a model](https://skfb.ly/6RZt6) by gazthing, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).','Blasters: "[TACZ] StarWars GunPack" (SWBpack v1.9alpha) by wyyc1991, [published on CurseForge](https://www.curseforge.com/minecraft/customization/tacz-starwars-gunpack) by AVVWMA, licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) and carried in the mod unchanged.','Thanks to the teams behind Epic Fight, GeckoLib and TaCZ.']),
+('l',['Made by **ToJu Story Studio**.','Proportions studied on ["AT-ST (low-poly)"](https://skfb.ly/pyVqq) by ScurvyWoof, ["Star Wars: TIE/ln Fighter"](https://skfb.ly/oF7Cp) and ["Star Wars: TIE/in Interceptor"](https://skfb.ly/oFqoA) by Daniel, ["Imperial Shuttle"](https://skfb.ly/pRAuG) by Cristianolop and ["Slave 1 | low-poly fanart"](https://skfb.ly/ono7q) by randaloth, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rebuilt with cubes and new textures for Minecraft.','AT-AT rebuilt with cubes after [a model](https://skfb.ly/6RZt6) by gazthing, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).','The other blasters come from "[TACZ] StarWars GunPack" (SWBpack v1.9alpha) by wyyc1991, [published on CurseForge](https://www.curseforge.com/minecraft/customization/tacz-starwars-gunpack) by AVVWMA, licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) and carried in the mod unchanged.','Thanks to the teams behind Epic Fight, GeckoLib and TaCZ.']),
 ('p','*A free fan project. Not affiliated with or endorsed by Lucasfilm Ltd. or Disney. Star Wars is a trademark of Lucasfilm Ltd. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.*'),
 ]
 def inl(s):
