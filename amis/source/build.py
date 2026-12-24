@@ -4,7 +4,7 @@ sys.path.insert(0,'/home/user/w/page')
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 import build
-D='/home/user/w/amis_en/'; I=build.I; JAR='sabers-and-starships-1.20.1-2.14.0.jar'; VERSION='2.14.0'
+D='/home/user/w/amis_en/'; I=build.I; JAR='sabers-and-starships-1.20.1-2.14.0.1.jar'; VERSION='2.14.0.1'
 START=[
 ('h','Install'),
 ('n',['Install **Forge 47.4.0 or newer** for Minecraft 1.20.1. With the CurseForge app or Prism, make a 1.20.1 profile and pick Forge.','Open the `mods` folder of that profile and put in the file you received, `%s`, with **Epic Fight**, **GeckoLib** and **TaCZ**. If you had an older file of the mod, take it out, above all 2.12.0: it crashes as soon as somebody holds a blaster. Your worlds open as before. The temples already in them keep their old trials, and the new trials wait in the temples you have yet to reach. A mother ship you already have closes its missing walls by itself and keeps what you put in it.'%JAR,'The Star Wars gun pack comes with the mod and installs itself the first time you start the game. If you already had it, your copy stays. In a world you already started, the soldiers who are there keep their guns, and new ones carry our own blasters.','To play together, the server and every player need the same files, and change them at the same time.']),
