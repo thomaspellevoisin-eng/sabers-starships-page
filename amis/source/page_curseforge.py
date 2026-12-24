@@ -16,7 +16,7 @@ def img(src,dst,w=None):
     im=im.convert('RGB') if dst.endswith('jpg') else im; im.save(I+dst,**(dict(quality=92) if dst.endswith('jpg') else dict(compress_level=9)))
 img('title.png','title.png',1250); img('hero.jpg','hero.jpg')
 for n in 'teal amber violet green blue red'.split(): img('divider_%s.png'%n,'divider_%s.png'%n)
-for n in 'sabers force temples ships mother tatooine ground blasters enemies gear start faq'.split(): img('title_%s.png'%n,'heading_%s.png'%n)
+for n in 'sabers force temples ships mother tatooine endor blasters enemies gear start faq'.split(): img('title_%s.png'%n,'heading_%s.png'%n)
 for n in 'one two double twin'.split(): img('fight_%s.gif'%n,'fight_%s.gif'%n)
 img('workshop_screen.png','workshop_screen.png'); img('blaster_screen.png','blaster_screen.png'); img('grid_blasters.png','blasters_all.png')
 for a,b in (('falcon_card.png','millennium_falcon.png'),('falcon_rooms.png','falcon_rooms.png'),('kylo_card.png','kylo_shuttle.png'),('mother_ship.png','mother_ship.jpg'),('mother_halls.png','mother_halls.png'),('mother_rooms.png','mother_rooms.png'),('mother_map.png','mother_map.jpg'),('tatooine_town.png','tatooine_town.jpg')): img(a,b)
@@ -27,7 +27,8 @@ for a,b in (('squad.png','squad.jpg'),('giant.png','krayt.jpg'),('grid_creatures
 for a,b in (('saber_custom.png','saber_build.png'),('designs.gif','saber_designs.gif'),('m1_jedi.png','temple_jedi.jpg'),('m1_sith.png','temple_sith.jpg'),('m1_ruine.png','temple_lost.jpg'),('fleet_air.jpg','starships.jpg'),('grid_ships.png','starships_all.png'),('fleet_ground.png','vehicles.jpg'),('grid_ground.png','vehicles_all.png')): img(a,b)
 for n in 'forge sides epicfight geckolib tacz'.split(): img('badge_%s.png'%n,'badge_%s.png'%n)
 for i in range(1,5): img('icon_%d.png'%i,'icon_%d.png'%i)
-SUMMARY='Fight with lightsabers and blasters, learn the Force, fly starships and visit Tatooine, with vehicles, droids, enemies and giant creatures to face.'
+for a,b in (('title_ground_teal.png','heading_ground.png'),('endor_village.png','endor_village.jpg'),('endor_places.png','endor_places.png'),('ewoks.png','ewoks.png'),('endor_journal.png','endor_journal.jpg')): img(a,b)
+SUMMARY='Fight with lightsabers and blasters, learn the Force, fly starships and visit Tatooine and Endor, with vehicles, droids, enemies and giant creatures to face.'
 CF='https://www.curseforge.com/minecraft/mc-mods/'
 EF,GL,TZ,CR=('[Epic Fight](%sepic-fight-mod)'%CF,'[GeckoLib](%sgeckolib)'%CF,'[TaCZ](%stimeless-and-classics-zero)'%CF,'[Create](%screate)'%CF)
 # ('i',[(file,alt)...]) pictures on one line; ('p',text); ('c',text) centred; ('h',text); ('l',[...]); ('n',[...]); ('t',head,rows)
@@ -37,7 +38,7 @@ B=[
 ('i',[('badge_forge.png','Forge 1.20.1'),('badge_sides.png','Required on client and server'),('badge_epicfight.png','Epic Fight required')]),
 ('i',[('badge_geckolib.png','GeckoLib required'),('badge_tacz.png','TaCZ required')]),
 ('i',[('hero.jpg','A fighter in desert gear with a lit saber, a speeder bike and a Z-wing on a landing pad at dusk')]),
-('p','Sabers & Starships adds lightsabers with full animated combat, 19 Force powers, blasters you build and refit, starships and ground vehicles, troopers and droids that fight as a squad, and giant creatures to hunt. It also hides temples in the dimensions you already know, a mother ship to bring back to life in orbit, and a whole planet to visit: Tatooine. There is no story to follow: drop it into any Forge 1.20.1 pack and play your own adventure.'),
+('p','Sabers & Starships adds lightsabers with full animated combat, 19 Force powers, blasters you build and refit, starships and ground vehicles, troopers and droids that fight as a squad, and giant creatures to hunt. It also hides temples in the dimensions you already know, a mother ship to bring back to life in orbit, and two planets to visit, Tatooine and Endor. There is no story to follow: drop it into any Forge 1.20.1 pack and play your own adventure.'),
 ('c','*The pictures on this page are rendered with the mod\'s own models. They are not in-game screenshots.*'),
 ('i',[('divider_teal.png','')]),
 ('i',[('heading_sabers.png','Lightsabers')]),
@@ -79,7 +80,7 @@ B=[
 ('i',[('falcon_rooms.png','Inside the Millennium Falcon: the common room, the cockpit, the table and the upper turret')]),
 ('i',[('kylo_shuttle.png','Kylo Ren\'s command shuttle, landed and in flight with its wings unfolded')]),
 ('p','The last two are too big for the dock. Order them there, with their parts or with credits, and a pilot flies them to you.'),
-('p','**Get up and walk about.** Aboard the Falcon, the two shuttles and the AT-AT, you are not stuck in your seat. Hold a walking key to stand up, even while a friend is at the controls, then right click a seat, a door or the way out.'),
+('p','**Get up and walk about.** Right click the Falcon, a shuttle or the AT-AT, and you step in on your feet. Walk to the cockpit, right click the seat at the controls, and take off. While a friend flies, hold a walking key to get up from your own seat, even in flight.'),
 ('i',[('walk_inside.png','On your feet aboard: the hold and the head of the AT-AT, the cabin and the cockpit of the Imperial shuttle and of Kylo Ren\'s shuttle')]),
 ('i',[('zwing.gif','The Z-wing in flight')]),
 ('i',[('ship_down.gif','A TIE fighter shot down: it blows up, falls apart and burns on the ground')]),
@@ -100,13 +101,23 @@ B=[
 ('i',[('heading_tatooine.png','Tatooine')]),
 ('c','**A desert planet to visit as you like.**'),
 ('i',[('tatooine_town.jpg','Mos Eisley from above, with an X-wing in its great landing bay')]),
-('p','Fit a **hyperdrive** on a ship and climb straight up until the star chart opens, with the Overworld and Tatooine. A jump burns 40 litres of Kessrine, and the way home brings you back to where you left.'),
+('p','Fit a **hyperdrive** on a ship and climb straight up until the star chart opens, with the Overworld, Tatooine and Endor. A jump burns 40 litres of Kessrine, and the way home brings you back to where you left.'),
 ('i',[('tatooine_trip.png','The way to Tatooine: choose a planet on the star chart, jump, land')]),
 ('l',['**Mos Eisley.** Streets, a bazaar, landing bays, and a cantina with its band. The town builds itself on your first visit, in a minute or two.','**Eleven kinds of traders.** Blaster, ship and speeder parts, blueprints, hilts, kyber, even a hyperdrive. You can also make all of it yourself.','**Credits to earn.** Take a contract from the bounty board of the cantina, follow the quests of the Journal, or sell the pearl of a krayt dragon.','**Imperial bases.** Thirteen stormtroopers, an officer and a probe behind a wall. Bring the officer down, and the armoury opens. Three days after the last soldier falls, the garrison is back and the crates are full again.','**The desert.** Villages, farms, Tusken camps, wrecks, caves and caravans.','**Two giants.** The krayt dragon sleeps in its den, and the Sarlacc waits at the bottom of its pit. Come with friends.']),
 ('i',[('tatooine_places.png','Six places of Tatooine: the bazaar, the cantina and the market hall of Mos Eisley, a landing bay with the Falcon, a caravan and an Imperial base')]),
 ('p','**The Empire remembers.** The more you hurt it on Tatooine, the harder it looks for you. **TIE patrols** cross the sky too: on foot, they pass you by. In a ship, stay low and out of their sight, or fight. Nothing follows you to the Overworld.'),
 ('i',[('patrol.gif','An X-wing over the desert, seen by a TIE patrol: the fight begins')]),
 ('i',[('divider_green.png','')]),
+('i',[('heading_endor.png','Endor')]),
+('c','**A forest of giant trees, and the Ewoks who live in it.**'),
+('i',[('endor_village.jpg','An Ewok hamlet on Endor: huts and bridges around the trunks of giant trees')]),
+('p','Endor is on the star chart too, one jump of 40 litres away. You come out over a clearing. Nobody sells gas there, so bring enough for the way home.'),
+('i',[('ewoks.png','The Ewoks: warriors, a slinger, a horn blower, the chief and the elder')]),
+('l',['**The Ewoks.** A great village up in the trees, and six hamlets around it. They do not trust you at first. Bring them bread, berries, honey or fish, beat the Empire near them, and they start to trade. Their best friends pay 30% less.','**The Empire in the forest.** Six posts that call for help, an outpost, and a base dug into a hill. Take the base for 200 credits each, three crates and an empty AT-ST to drive away.','**A camp to win.** Beat the outpost down to its AT-ST, and it becomes an Ewok camp, with a bed for you and a basket that fills every day. The Empire tries once to take it back.','**The labour camp.** Wookiees in twelve cages, eight guards and a foreman. Take the key without a sound, or break the locks and wake everyone. Some of those you free fight at your side.','**The ruins of the Jedi.** An officer and four soldiers hold them. The walls hide Ancient Alloy, and it grows back.','**The Gorax.** A giant in its lair, with four Ewoks in its cages. Come with friends.']),
+('i',[('endor_places.png','Six places of Endor: a hamlet by the stream, the evening fire, a watchtower, a speeder depot, the Imperial base and the labour camp')]),
+('p','**The forest is alive.** Foxes, rabbits and wolves live in it, and Imperial convoys cross it by day with a sled of goods to take. If the Ewoks are your friends, a great AT-AT attacks from time to time. Three days after a fight, the Empire is back in its posts, its base and the labour camp, and the Gorax in its lair.'),
+('i',[('endor_journal.jpg','The Journal, with its eight quests for Endor')]),
+('i',[('divider_teal.png','')]),
 ('i',[('heading_ground.png','On the ground')]),
 ('c','**Two that hover, one that rolls, two that walk.**'),
 ('i',[('vehicles.jpg','Ski Speeder, AT-ST, Wheel Bike, AT-AT and speeder bike on the sand')]),
@@ -125,11 +136,11 @@ B=[
 ('i',[('divider_violet.png','')]),
 ('i',[('heading_enemies.png','Enemies')]),
 ('c','**They advance, take cover, dodge and parry.**'),
-('p','In the Overworld, they never appear on their own: you call them with creative eggs or commands. On Tatooine, the Empire, the Tusken Raiders and the wildlife are at home. Guardians wait in the temples, and looters aboard the wreck of the mother ship.'),
+('p','In the Overworld, they never appear on their own: you call them with creative eggs or commands. On Tatooine, the Empire, the Tusken Raiders and the wildlife are at home. On Endor, the Ewoks share the forest with the Empire. Guardians wait in the temples, and looters aboard the wreck of the mother ship.'),
 ('i',[('squad.jpg','An Imperial squad on a landing deck: shield bearer, grenadier, sniper, sergeant and stormtroopers')]),
 ('l',['**The Empire.** Stormtroopers and their sergeants, scouts, snowtroopers, officers, royal guards and seeker probes. Shield bearers, grenadiers and snipers work together.','**Old armies.** Clone troopers, Sith troopers, B1 and B2 battle droids.','**Locals.** Tusken Raiders, Jawas, Ewoks and Wookiees.','**Wildlife.** Banthas, dewbacks, eopies, womp rats and scurriers.']),
 ('i',[('krayt.jpg','A small figure with a blue saber before a krayt dragon in the dunes')]),
-('p','**Giant creatures** are the boss fights of the mod: the **Nexu**, the **Acklay**, the **Reek**, the **krayt dragon**, the **Gorax** and the **Sarlacc**. The krayt dragon and the Sarlacc live on Tatooine. The others come from creative eggs.'),
+('p','**Giant creatures** are the boss fights of the mod: the **Nexu**, the **Acklay**, the **Reek**, the **krayt dragon**, the **Gorax** and the **Sarlacc**. The krayt dragon and the Sarlacc live on Tatooine, and the Gorax on Endor. The others come from creative eggs.'),
 ('i',[('creatures_all.png','Nexu, Acklay, Reek, krayt dragon, Gorax and Sarlacc')]),
 ('i',[('divider_teal.png','')]),
 ('i',[('heading_gear.png','Gear up')]),
@@ -146,7 +157,7 @@ B=[
 ('i',[('heading_faq.png','Questions')]),
 ('p','**Does it work in multiplayer?** Yes. The server and every player need the same version.'),
 ('p','**Is there a Fabric version?** No. The mod is made for Forge 1.20.1.'),
-('p','**Is there a story?** Not here. The story and its characters live in our other mod, Star Wars: Reborn. Tatooine is the same planet in both, with the same places.'),
+('p','**Is there a story?** Not here. The story and its characters live in our other mod, Star Wars: Reborn. Tatooine and Endor are the same planets in both, with the same places.'),
 ('p','**Can I put it in my modpack?** Yes.'),
 ('p','**I found a bug.** Send us your `latest.log` and what you were doing.'),
 ('i',[('divider_violet.png','')]),
