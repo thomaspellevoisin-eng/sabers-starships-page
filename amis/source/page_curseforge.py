@@ -21,7 +21,7 @@ for n in 'one two double twin'.split(): img('fight_%s.gif'%n,'fight_%s.gif'%n)
 img('workshop_screen.png','workshop_screen.png'); img('blaster_screen.png','blaster_screen.png'); img('grid_blasters.png','blasters_all.png')
 for a,b in (('falcon_card.png','millennium_falcon.png'),('falcon_rooms.png','falcon_rooms.png'),('kylo_card.png','kylo_shuttle.png'),('mother_ship.png','mother_ship.jpg'),('mother_halls.png','mother_halls.png'),('mother_rooms.png','mother_rooms.png'),('mother_map.png','mother_map.jpg')): img(a,b)
 for n in 'zwing speeder ship_down finish_force finish_double'.split(): img(n+'.gif',n+'.gif')
-for n in 'temple_trials force_tree blasters_hand'.split(): img(n+'.png',n+'.png')
+for n in 'temple_trials force_tree blasters_hand walk_inside'.split(): img(n+'.png',n+'.png')
 for a,b in (('crystals_card','crystals'),('force_powers','force_powers'),('bench_dock','ship_dry_dock'),('bench_workshop','vehicle_workshop'),('lineup','outfits')): img(a+'.png',b+'.png')
 for a,b in (('squad.png','squad.jpg'),('giant.png','krayt.jpg'),('grid_creatures.png','creatures_all.png')): img(a,b)
 for a,b in (('saber_custom.png','saber_build.png'),('designs.gif','saber_designs.gif'),('m1_jedi.png','temple_jedi.jpg'),('m1_sith.png','temple_sith.jpg'),('m1_ruine.png','temple_lost.jpg'),('fleet_air.jpg','starships.jpg'),('grid_ships.png','starships_all.png'),('fleet_ground.png','vehicles.jpg'),('grid_ground.png','vehicles_all.png')): img(a,b)
@@ -79,6 +79,8 @@ B=[
 ('i',[('falcon_rooms.png','Inside the Millennium Falcon: the common room, the cockpit, the table and the upper turret')]),
 ('i',[('kylo_shuttle.png','Kylo Ren\'s command shuttle, landed and in flight with its wings unfolded')]),
 ('p','The last two are too big for the dock. Order them there, with their parts or with credits, and a pilot flies them to you.'),
+('p','**Get up and walk about.** Aboard the Falcon, the two shuttles and the AT-AT, you are not stuck in your seat. Hold a walking key to stand up, even while a friend is at the controls, then right click a seat, a door or the way out.'),
+('i',[('walk_inside.png','On your feet aboard: the hold and the head of the AT-AT, the cabin and the cockpit of the Imperial shuttle and of Kylo Ren\'s shuttle')]),
 ('i',[('zwing.gif','The Z-wing in flight')]),
 ('i',[('ship_down.gif','A TIE fighter shot down: it blows up, falls apart and burns on the ground')]),
 ('p','**Every shot counts.** Bolts of light leave the guns, and sparks fly where they hit. A ship that is shot down blows up, falls apart and burns on the ground, and no block is broken. Mind the mountains: a crash at full speed destroys your own ship.'),
@@ -99,7 +101,7 @@ B=[
 ('c','**Two that hover, one that rolls, two that walk.**'),
 ('i',[('vehicles.jpg','Ski Speeder, AT-ST, Wheel Bike, AT-AT and speeder bike on the sand')]),
 ('i',[('vehicles_all.png','AT-AT, Ski Speeder, AT-ST, Wheel Bike and speeder bike')]),
-('l',['**Speeder bike.** Hovers over sand, water and lava. Boost, hop and ram.','**Ski Speeder.** Skims the ground, then flies for a few seconds, with a twin cannon.','**Wheel Bike.** Rolls at full speed, or stands up on its legs.','**AT-ST.** Two seats, a twin cannon, a launcher and a stomp.','**AT-AT.** Eight seats, a rope to climb aboard, room for a speeder in its hold, and a stomp that raises the dust and shakes the ground.']),
+('l',['**Speeder bike.** Hovers over sand, water and lava. Boost, hop and ram.','**Ski Speeder.** Skims the ground, then flies for a few seconds, with a twin cannon.','**Wheel Bike.** Rolls at full speed, or stands up on its legs.','**AT-ST.** Two seats, a twin cannon, a launcher and a stomp.','**AT-AT.** Eight seats, a rope to climb aboard, room for a speeder in its hold, and a stomp that raises the dust and shakes the ground. You can walk about inside, even as it moves.']),
 ('i',[('speeder.gif','The speeder bike over the desert')]),
 ('i',[('vehicle_workshop.png','Vehicle Workshop: 4 x 4 blocks, builds speeders, paint and tuning')]),
 ('i',[('divider_red.png','')]),
