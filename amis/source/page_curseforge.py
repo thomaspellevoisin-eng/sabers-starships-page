@@ -16,18 +16,18 @@ def img(src,dst,w=None):
     im=im.convert('RGB') if dst.endswith('jpg') else im; im.save(I+dst,**(dict(quality=92) if dst.endswith('jpg') else dict(compress_level=9)))
 img('title.png','title.png',1250); img('hero.jpg','hero.jpg')
 for n in 'teal amber violet green blue red'.split(): img('divider_%s.png'%n,'divider_%s.png'%n)
-for n in 'sabers force temples ships mother ground blasters enemies gear start faq'.split(): img('title_%s.png'%n,'heading_%s.png'%n)
+for n in 'sabers force temples ships mother tatooine ground blasters enemies gear start faq'.split(): img('title_%s.png'%n,'heading_%s.png'%n)
 for n in 'one two double twin'.split(): img('fight_%s.gif'%n,'fight_%s.gif'%n)
 img('workshop_screen.png','workshop_screen.png'); img('blaster_screen.png','blaster_screen.png'); img('grid_blasters.png','blasters_all.png')
-for a,b in (('falcon_card.png','millennium_falcon.png'),('falcon_rooms.png','falcon_rooms.png'),('kylo_card.png','kylo_shuttle.png'),('mother_ship.png','mother_ship.jpg'),('mother_halls.png','mother_halls.png'),('mother_rooms.png','mother_rooms.png'),('mother_map.png','mother_map.jpg')): img(a,b)
-for n in 'zwing speeder ship_down finish_force finish_double'.split(): img(n+'.gif',n+'.gif')
-for n in 'temple_trials force_tree blasters_hand walk_inside'.split(): img(n+'.png',n+'.png')
+for a,b in (('falcon_card.png','millennium_falcon.png'),('falcon_rooms.png','falcon_rooms.png'),('kylo_card.png','kylo_shuttle.png'),('mother_ship.png','mother_ship.jpg'),('mother_halls.png','mother_halls.png'),('mother_rooms.png','mother_rooms.png'),('mother_map.png','mother_map.jpg'),('tatooine_town.png','tatooine_town.jpg')): img(a,b)
+for n in 'zwing speeder ship_down finish_force finish_double patrol'.split(): img(n+'.gif',n+'.gif')
+for n in 'temple_trials force_tree blasters_hand walk_inside tatooine_trip tatooine_places'.split(): img(n+'.png',n+'.png')
 for a,b in (('crystals_card','crystals'),('force_powers','force_powers'),('bench_dock','ship_dry_dock'),('bench_workshop','vehicle_workshop'),('lineup','outfits')): img(a+'.png',b+'.png')
 for a,b in (('squad.png','squad.jpg'),('giant.png','krayt.jpg'),('grid_creatures.png','creatures_all.png')): img(a,b)
 for a,b in (('saber_custom.png','saber_build.png'),('designs.gif','saber_designs.gif'),('m1_jedi.png','temple_jedi.jpg'),('m1_sith.png','temple_sith.jpg'),('m1_ruine.png','temple_lost.jpg'),('fleet_air.jpg','starships.jpg'),('grid_ships.png','starships_all.png'),('fleet_ground.png','vehicles.jpg'),('grid_ground.png','vehicles_all.png')): img(a,b)
 for n in 'forge sides epicfight geckolib tacz'.split(): img('badge_%s.png'%n,'badge_%s.png'%n)
 for i in range(1,5): img('icon_%d.png'%i,'icon_%d.png'%i)
-SUMMARY='Fight with lightsabers and blasters, learn the Force and fly starships, with vehicles, droids, enemies and giant creatures to face.'
+SUMMARY='Fight with lightsabers and blasters, learn the Force, fly starships and visit Tatooine, with vehicles, droids, enemies and giant creatures to face.'
 CF='https://www.curseforge.com/minecraft/mc-mods/'
 EF,GL,TZ,CR=('[Epic Fight](%sepic-fight-mod)'%CF,'[GeckoLib](%sgeckolib)'%CF,'[TaCZ](%stimeless-and-classics-zero)'%CF,'[Create](%screate)'%CF)
 # ('i',[(file,alt)...]) pictures on one line; ('p',text); ('c',text) centred; ('h',text); ('l',[...]); ('n',[...]); ('t',head,rows)
@@ -37,7 +37,7 @@ B=[
 ('i',[('badge_forge.png','Forge 1.20.1'),('badge_sides.png','Required on client and server'),('badge_epicfight.png','Epic Fight required')]),
 ('i',[('badge_geckolib.png','GeckoLib required'),('badge_tacz.png','TaCZ required')]),
 ('i',[('hero.jpg','A fighter in desert gear with a lit saber, a speeder bike and a Z-wing on a landing pad at dusk')]),
-('p','Sabers & Starships adds lightsabers with full animated combat, 19 Force powers, blasters you build and refit, starships and ground vehicles, troopers and droids that fight as a squad, and giant creatures to hunt. It also hides temples in the dimensions you already know, and a mother ship to bring back to life in orbit. There is no story to follow: drop it into any Forge 1.20.1 pack and play your own adventure.'),
+('p','Sabers & Starships adds lightsabers with full animated combat, 19 Force powers, blasters you build and refit, starships and ground vehicles, troopers and droids that fight as a squad, and giant creatures to hunt. It also hides temples in the dimensions you already know, a mother ship to bring back to life in orbit, and a whole planet to visit: Tatooine. There is no story to follow: drop it into any Forge 1.20.1 pack and play your own adventure.'),
 ('c','*The pictures on this page are rendered with the mod\'s own models. They are not in-game screenshots.*'),
 ('i',[('divider_teal.png','')]),
 ('i',[('heading_sabers.png','Lightsabers')]),
@@ -96,6 +96,16 @@ B=[
 ('l',['**Repair it room by room.** Fifteen rooms to bring back: hangar bays, workshops, an armoury, quarters, a greenhouse and more.','**Park your fleet.** Eight places in the hangar. Ships refuel and mend there once the right rooms work.','**Jump.** From the bridge, the whole ship goes from the Overworld to the Nether or the End, with everyone aboard.','**Fly with friends.** Up to eight in your crew, and you choose who may repair and who may jump.','**Defend it.** TIE fighters attack from time to time. Take a ship and shoot them down.']),
 ('i',[('mother_rooms.png','Six of its rooms: reactor, saber room, infirmary, quarters, greenhouse and trophy hall')]),
 ('i',[('mother_map.jpg','The map of the bridge, with the Overworld, the Nether and the End')]),
+('i',[('divider_amber.png','')]),
+('i',[('heading_tatooine.png','Tatooine')]),
+('c','**A desert planet to visit as you like.**'),
+('i',[('tatooine_town.jpg','Mos Eisley from above, with an X-wing in its great landing bay')]),
+('p','Fit a **hyperdrive** on a ship and climb straight up until the star chart opens, with the Overworld and Tatooine. A jump burns 40 litres of Kessrine, and the way home brings you back to where you left.'),
+('i',[('tatooine_trip.png','The way to Tatooine: choose a planet on the star chart, jump, land')]),
+('l',['**Mos Eisley.** Streets, a bazaar, landing bays, and a cantina with its band. The town builds itself on your first visit, in a minute or two.','**Eleven kinds of traders.** Blaster, ship and speeder parts, blueprints, hilts, kyber, even a hyperdrive. You can also make all of it yourself.','**Credits to earn.** Take a contract from the bounty board of the cantina, follow the quests of the Journal, or sell the pearl of a krayt dragon.','**Imperial bases.** Thirteen stormtroopers, an officer and a probe behind a wall. Bring the officer down, and the armoury opens. The garrison is back after three days.','**The desert.** Villages, farms, Tusken camps, wrecks, caves and caravans.','**Two giants.** The krayt dragon sleeps in its den, and the Sarlacc waits at the bottom of its pit. Come with friends.']),
+('i',[('tatooine_places.png','Six places of Tatooine: the bazaar, the cantina and the market hall of Mos Eisley, a landing bay with the Falcon, a caravan and an Imperial base')]),
+('p','**The Empire remembers.** The more you hurt it on Tatooine, the harder it looks for you. **TIE patrols** cross the sky too: on foot, they pass you by. In a ship, stay low and out of their sight, or fight. Nothing follows you to the Overworld.'),
+('i',[('patrol.gif','An X-wing over the desert, seen by a TIE patrol: the fight begins')]),
 ('i',[('divider_green.png','')]),
 ('i',[('heading_ground.png','On the ground')]),
 ('c','**Two that hover, one that rolls, two that walk.**'),
@@ -115,11 +125,11 @@ B=[
 ('i',[('divider_violet.png','')]),
 ('i',[('heading_enemies.png','Enemies')]),
 ('c','**They advance, take cover, dodge and parry.**'),
-('p','They never appear on their own: you call them with creative eggs or commands. The same goes for the giant creatures. Only the guardians wait in their temples, and the looters aboard the wreck of the mother ship.'),
+('p','In the Overworld, they never appear on their own: you call them with creative eggs or commands. On Tatooine, the Empire, the Tusken Raiders and the wildlife are at home. Guardians wait in the temples, and looters aboard the wreck of the mother ship.'),
 ('i',[('squad.jpg','An Imperial squad on a landing deck: shield bearer, grenadier, sniper, sergeant and stormtroopers')]),
 ('l',['**The Empire.** Stormtroopers and their sergeants, scouts, snowtroopers, officers, royal guards and seeker probes. Shield bearers, grenadiers and snipers work together.','**Old armies.** Clone troopers, Sith troopers, B1 and B2 battle droids.','**Locals.** Tusken Raiders, Jawas, Ewoks and Wookiees.','**Wildlife.** Banthas, dewbacks, eopies, womp rats and scurriers.']),
 ('i',[('krayt.jpg','A small figure with a blue saber before a krayt dragon in the dunes')]),
-('p','**Giant creatures** are the boss fights of the mod: the **Nexu**, the **Acklay**, the **Reek**, the **krayt dragon**, the **Gorax** and the **Sarlacc**.'),
+('p','**Giant creatures** are the boss fights of the mod: the **Nexu**, the **Acklay**, the **Reek**, the **krayt dragon**, the **Gorax** and the **Sarlacc**. The krayt dragon and the Sarlacc live on Tatooine. The others come from creative eggs.'),
 ('i',[('creatures_all.png','Nexu, Acklay, Reek, krayt dragon, Gorax and Sarlacc')]),
 ('i',[('divider_teal.png','')]),
 ('i',[('heading_gear.png','Gear up')]),
@@ -136,7 +146,7 @@ B=[
 ('i',[('heading_faq.png','Questions')]),
 ('p','**Does it work in multiplayer?** Yes. The server and every player need the same version.'),
 ('p','**Is there a Fabric version?** No. The mod is made for Forge 1.20.1.'),
-('p','**Is there a story?** Not here. The story, its characters and its planets live in our other mod, Star Wars: Reborn. The two will work together.'),
+('p','**Is there a story?** Not here. The story and its characters live in our other mod, Star Wars: Reborn. Tatooine is the same planet in both, with the same places.'),
 ('p','**Can I put it in my modpack?** Yes.'),
 ('p','**I found a bug.** Send us your `latest.log` and what you were doing.'),
 ('i',[('divider_violet.png','')]),
