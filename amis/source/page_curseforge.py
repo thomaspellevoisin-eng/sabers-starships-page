@@ -150,7 +150,7 @@ B=[
 ('i',[('heading_start.png','Getting started')]),
 ('n',['Install the mod with Epic Fight and GeckoLib, on the client and on the server.','Mine **kyber ore** and craft a **Lightsaber Workshop**.','Build your hilt, set your crystal, then press **Y** to light your saber.','Craft a **Pathfinder** and follow it to a temple, then press **K** to open the Force tree and spend your points.','Craft a **Blaster Workbench** for a blaster, and gas cartridges to feed it.','Craft a **Vehicle Workshop** for a speeder, then a **Ship Dry Dock** for a starship.']),
 ('h','Requirements'),
-('t',['Mod','Version','Needed'],[['Minecraft and Forge','1.20.1, Forge 47.4.0 or newer','Yes'],[EF,'20.14 or newer','Yes'],[GL,'4.2 or newer','Yes'],[TZ,'1.1.8 or newer','Yes']]),
+('t',['Mod','Version','Needed'],[['Minecraft and Forge','1.20.1, Forge 47.4.0 or newer','Yes'],[EF,'20.14 or newer','Yes'],[GL,'4.2 or newer','Yes']]),
 ('h','Controls'),
 ('t',['Action','Key'],[['Light or turn off a saber','Y'],['Guard and deflect','Right click, saber lit'],['Force powers 1 to 4','Z X C V (W X C V on AZERTY)'],['Force tree','K'],['Fire and aim a blaster','Left click and right click'],['Change the gas, change the fire mode','R, G'],['Land a ship by itself','J']]),
 ('i',[('divider_blue.png','')]),
